@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Air Strings Pro v2.7 — Senar Cahaya di Udara</title>
+<title>Air Strings Pro v2.9 — Senar Cahaya di Udara</title>
 <meta name="description" content="Air Strings Pro: gambar senar cahaya di udara dengan gerakan tangan lewat kamera. Nada dinamis, impor lagu, chatbot pintar, Bumi 3D, kata bijak dan doa.">
 <style>
 :root{--bg:#04070f;--panel:rgba(10,16,32,.62);--line:rgba(120,170,255,.22);--fg:#eaf2ff;--dim:#8fa3c7;--a:#5eead4;--b:#a78bfa;--c:#f472b6;--ok:#4ade80;--bad:#fb7185}
@@ -686,7 +686,7 @@ body.mixon .mixrow{display:flex}
       <a href="https://web.facebook.com/m.hartadi/" target="_blank" rel="noopener noreferrer">🔵 Facebook: m.hartadi</a>
       <a href="https://wa.me/6282231036047" target="_blank" rel="noopener noreferrer">🟢 WhatsApp: 0822-3103-6047</a>
     </div>
-    <p style="font-size:12px;color:var(--dim);margin:12px 0 0">Air Strings Pro v2.7: senar cahaya interaktif berbasis pelacakan tangan, dengan musik, asisten cerdas, Bumi 3D dan antarmuka holografik.</p>
+    <p style="font-size:12px;color:var(--dim);margin:12px 0 0">Air Strings Pro v2.9: senar cahaya interaktif berbasis pelacakan tangan, dengan musik, asisten cerdas, Bumi 3D dan antarmuka holografik.</p>
   </div>
 </div></div>
 
@@ -2611,7 +2611,7 @@ function hlpPianoCards(){
     ['hPnoChord','Akor iringan','','Akor yang sedang dipakai iringan otomatis, diambil dari tangga nada aktif.'],
     ['hPnoBeat','Tempo dan gaya','','Gaya iringan dan tempo dalam BPM. Satu bar dibagi 16 ketukan untuk pola drum.'],
     ['hPnoHits','Pukulan drum','','Jumlah pukulan drum sejak halaman dibuka, termasuk pola iringan otomatis.'],
-    ['hCat','Kucing 3D','','Kucing hologram di tengah dasbor yang joget mengikuti irama: melompat pada ketukan, mengayun ekor, mengangkat kaki bergantian, mulut terbuka saat musik kencang. Mata berkedip dan pupil mengikuti kursor. Tombol Kucing menyalakan atau mematikannya.'],
+    ['hCat','Kucing 3D','','Kucing hologram di tengah dasbor yang joget mengikuti irama: melompat pada ketukan, mengayun ekor, mengangkat kaki bergantian, mulut terbuka saat musik kencang. Matanya kelopak putih besar dengan pupil oranye bertengah kuning dan pendar pelangi yang berputar, bergerak mengikuti kursor serta berkedip sendiri. Tombol Kucing menyalakan atau mematikannya.'],
     ['hWalk','Walker programmer','','Animasi orang berjalan dari video Programmer di pojok kanan bawah. Bisa digeser ke posisi lain dengan mouse, klik dua kali mengembalikannya ke pojok, dan tombol Walker menyalakan atau mematikannya.'],,
     ['hPnoKbd','Tombol PC','','Jumlah tombol keyboard laptop atau PC yang sedang dipetakan ke tuts organ. Huruf tombolnya tertulis langsung di setiap tuts layar, dan menekannya menyalakan tuts yang sama seperti disentuh. Tekan tombol PC di panel untuk menyalakan atau mematikan pemetaan.'],
     ['hPnoRec','Rekaman','','Durasi rekaman berjalan. Hasilnya diunduh sebagai berkas audio berisi organ, gitar, drum, dan lagu.'],
@@ -3884,52 +3884,66 @@ function catDraw(dt,now){
     g.fillStyle=bgr;g.beginPath();g.arc(bx,by,r*0.26,0,6.283);g.fill();
   });
 
-  /* mata */
+  /* mata ala foto: kelopak putih besar + pupil oranye dengan pendar pelangi */
   const lx=clamp(dxm/(size*0.9),-1,1),ly=clamp(dym/(size*0.9),-1,1);
   [-1,1].forEach(sd=>{
-    const ex=sd*r*0.33,ey=hy-r*0.04,ew=r*0.245,eh=r*0.29*openY;
-    g.beginPath();g.ellipse(ex,ey,ew,Math.max(1,eh),0,0,6.283);
-    /* pelangi biru: warna bergeser seiring waktu dan arah kursor */
-    const ang=Math.atan2(ly||0,lx||0),gdx=Math.cos(ang)*ew,gdy=Math.sin(ang)*eh;
-    const hb=200+48*Math.sin(now*0.0009+sd*1.1)+lx*26+ly*8;
-    const H=h=>'hsl('+(((h%360)+360)%360)+',100%,';
-    const eg2=g.createLinearGradient(ex-gdx,ey-gdy,ex+gdx,ey+gdy);
-    eg2.addColorStop(0,H(hb)+'84%)');
-    eg2.addColorStop(.34,H(hb+28)+'72%)');
-    eg2.addColorStop(.68,H(hb+62)+'66%)');
-    eg2.addColorStop(1,H(hb+96)+'58%)');
+    const ex=sd*r*0.34,ey=hy-r*0.04,ew=r*0.285,eh=Math.max(1,r*0.335*openY);
+    /* kelopak putih menyala */
+    const eg=g.createRadialGradient(ex-ew*0.22,ey-eh*0.28,ew*0.08,ex,ey,ew*1.28);
+    eg.addColorStop(0,'#ffffff');
+    eg.addColorStop(.62,'#f2fbff');
+    eg.addColorStop(.88,'#cfe6f7');
+    eg.addColorStop(1,'#a9c8e2');
+    g.beginPath();g.ellipse(ex,ey,ew,eh,0,0,6.283);
+    g.save();g.shadowColor='rgba(126,240,220,.75)';g.shadowBlur=r*0.14;
+    g.fillStyle=eg;g.fill();g.restore();
+    /* bayangan lembut di dalam kelopak */
     g.save();
-    g.shadowColor=H(hb+30)+'70%)';g.shadowBlur=r*0.16;
-    g.fillStyle=eg2;g.fill();
+    g.beginPath();g.ellipse(ex,ey,ew,eh,0,0,6.283);g.clip();
+    const sh2=g.createLinearGradient(0,ey-eh,0,ey+eh*0.2);
+    sh2.addColorStop(0,'rgba(120,170,210,.30)');sh2.addColorStop(1,'rgba(120,170,210,0)');
+    g.fillStyle=sh2;g.fillRect(ex-ew,ey-eh,ew*2,eh*2);
     g.restore();
-    g.strokeStyle=H(hb+20)+'92%)';g.lineWidth=1.5;g.stroke();
-    if(openY>0.4){
-      const ix=ex+lx*ew*0.45,iy=ey+ly*eh*0.42,ir=Math.min(ew,eh)*0.62;
-      g.beginPath();g.arc(ix,iy,ir,0,6.283);
-      const ig=g.createRadialGradient(ix-gdx*0.3,iy-gdy*0.3,ir*0.15,ix,iy,ir*1.05);
-      ig.addColorStop(0,H(hb+52)+'96%)');
-      ig.addColorStop(.55,H(hb+8)+'88%)');
-      ig.addColorStop(1,H(hb-24)+'62%)');
-      g.fillStyle=ig;g.fill();
-      /* cincin pelangi berputar mengikuti kursor */
-      const seg=8,base=ang+now*0.0012;
+    /* garis kelopak neon */
+    g.strokeStyle='rgba(126,240,220,.9)';g.lineWidth=1.6;
+    g.beginPath();g.ellipse(ex,ey,ew,eh,0,0,6.283);g.stroke();
+    if(openY>0.35){
+      /* pupil mengikuti mouse */
+      const ix=ex+lx*ew*0.44,iy=ey+ly*eh*0.40;
+      const pr=Math.min(ew,eh)*(0.62+0.06*Math.min(1,CAT.energy));
+      /* pendar pelangi berputar di sekeliling pupil */
+      const seg=10,base=now*0.0016;
+      g.save();
+      g.lineCap='round';
       for(let i=0;i<seg;i++){
-        const a0=base+i*(6.283/seg),a1=a0+(6.283/seg)*0.84;
-        g.beginPath();g.arc(ix,iy,ir*0.90,a0,a1);
-        g.strokeStyle=H(hb+i*(330/seg))+'cc%)';g.lineWidth=ir*0.22;g.stroke();
+        const a0=base+i*(6.283/seg),a1=a0+(6.283/seg)*0.86;
+        g.beginPath();g.arc(ix,iy,pr*1.26,a0,a1);
+        g.strokeStyle='hsla('+((i*36+now*0.05)%360)+',100%,62%,.5)';
+        g.lineWidth=pr*0.24;
+        g.stroke();
       }
-      const pg=g.createRadialGradient(ix-1,iy-2,1,ix,iy,ir*0.72);
-      pg.addColorStop(0,'#8fdcff');pg.addColorStop(.45,'#2b7fff');pg.addColorStop(1,'#0a2a6b');
-      g.beginPath();g.ellipse(ix,iy,ir*0.40,ir*0.70,0,0,6.283);g.fillStyle=pg;g.fill();
-      g.strokeStyle='rgba(160,220,255,.55)';g.lineWidth=1;g.stroke();
-      /* kilau yang ikut bergerak dengan kursor */
-      const sx=ix-gdx*0.34-ew*0.10,sy=iy-gdy*0.34-eh*0.14;
-      const hg=g.createRadialGradient(sx,sy,0,sx,sy,ir*0.62);
-      hg.addColorStop(0,'rgba(170,232,255,.92)');hg.addColorStop(.5,'rgba(74,168,255,.45)');hg.addColorStop(1,'rgba(74,168,255,0)');
-      g.fillStyle=hg;g.beginPath();g.arc(sx,sy,ir*0.62,0,6.283);g.fill();
-      g.globalAlpha=.5;g.beginPath();g.arc(ix+gdx*0.2+ew*0.12,iy+gdy*0.2+eh*0.16,ir*0.16,0,6.283);g.fillStyle='#8fd0ff';g.fill();g.globalAlpha=1;
+      /* pendar lembut */
+      g.shadowColor='hsla('+((now*0.06)%360)+',100%,60%,.85)';g.shadowBlur=pr*0.9;
+      g.beginPath();g.arc(ix,iy,pr*0.92,0,6.283);g.fillStyle='rgba(255,255,255,.001)';g.fill();
+      g.restore();
+      /* pupil oranye, tengah kuning */
+      const pg=g.createRadialGradient(ix,iy-pr*0.22,pr*0.08,ix,iy,pr);
+      pg.addColorStop(0,'#fff6c4');
+      pg.addColorStop(.30,'#ffd54a');
+      pg.addColorStop(.62,'#ffa31f');
+      pg.addColorStop(.88,'#f47b16');
+      pg.addColorStop(1,'#c9530c');
+      g.beginPath();g.arc(ix,iy,pr,0,6.283);g.fillStyle=pg;g.fill();
+      g.strokeStyle='rgba(255,214,120,.85)';g.lineWidth=1.4;g.stroke();
+      /* kilau kecil */
+      g.globalAlpha=.9;
+      g.beginPath();g.arc(ix-pr*0.34,iy-pr*0.38,pr*0.16,0,6.283);g.fillStyle='#fffbe6';g.fill();
+      g.globalAlpha=1;
     }
-    if(CAT.blink>0&&openY<0.9){g.beginPath();g.moveTo(ex-ew,ey);g.lineTo(ex+ew,ey);g.strokeStyle='rgba(126,240,220,.9)';g.lineWidth=1.6;g.stroke()}
+    if(CAT.blink>0&&openY<0.9){
+      g.beginPath();g.moveTo(ex-ew,ey);g.lineTo(ex+ew,ey);
+      g.strokeStyle='rgba(126,240,220,.95)';g.lineWidth=1.8;g.stroke();
+    }
   });
 
   /* hidung */
