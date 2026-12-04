@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Air Strings Pro v1.6 — Senar Cahaya di Udara</title>
+<title>Air Strings Pro v1.9 — Senar Cahaya di Udara</title>
 <meta name="description" content="Air Strings Pro: gambar senar cahaya di udara dengan gerakan tangan lewat kamera. Nada dinamis, impor lagu, chatbot pintar, Bumi 3D, kata bijak dan doa.">
 <style>
 :root{--bg:#04070f;--panel:rgba(10,16,32,.62);--line:rgba(120,170,255,.22);--fg:#eaf2ff;--dim:#8fa3c7;--a:#5eead4;--b:#a78bfa;--c:#f472b6;--ok:#4ade80;--bad:#fb7185}
@@ -254,7 +254,29 @@ body.mixon .mixrow{display:flex}
 .mx{display:flex;align-items:center;gap:5px;font-size:9.5px;color:var(--dim);letter-spacing:.06em;text-transform:uppercase}
 .mx input{width:64px;accent-color:#5eead4}
 .mx b{color:var(--a);font-variant-numeric:tabular-nums;min-width:18px;text-align:right}
-@media(max-width:700px){.mx input{width:50px}.mx{font-size:8.5px}}
+@media(max-width:700px){.mx input{width:46px}.mx{font-size:8px}body.mixon .mixrow{flex-wrap:nowrap;overflow-x:auto;padding:5px 6px}.mixrow .mx{flex:0 0 auto}}
+/* playlist */
+.ytadd{display:flex;gap:8px;margin:10px 0 12px}
+.ytadd input{flex:1;min-width:0;padding:9px 12px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font-size:13px}
+.ytadd input:focus{outline:none;border-color:var(--a)}
+.ytrow{display:flex;align-items:center;gap:8px;margin:12px 0 4px;font-size:12px;color:var(--dim)}
+.ytrow input{width:74px;padding:6px 8px;border-radius:9px;border:1px solid var(--line);background:rgba(255,255,255,.04);color:var(--fg);font-size:12px}
+.note{font-size:11.5px;color:var(--dim);background:rgba(127,209,255,.06);border:1px solid rgba(127,209,255,.18);padding:8px 10px;border-radius:10px;margin:8px 0 0}
+.ytbox{display:none;position:relative;width:100%;aspect-ratio:16/9;margin-top:12px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#05070d}
+.ytbox.on{display:block}
+#ytWrap{width:100%;height:100%}
+#ytWrap iframe{width:100%;height:100%;border:0}
+.plrow{display:flex;align-items:center;gap:8px;padding:7px 9px;border-radius:10px;border:1px solid var(--line);background:rgba(255,255,255,.03);margin:5px 0;font-size:12.5px}
+.plrow.on{border-color:var(--a);background:rgba(127,209,255,.10)}
+.plb{font-size:9px;letter-spacing:.08em;padding:2px 6px;border-radius:6px;border:1px solid var(--line);color:var(--dim);flex:0 0 auto}
+.plb.yt{color:#ff9aa8;border-color:rgba(255,90,120,.45);background:rgba(255,60,90,.10)}
+.plb.file{color:#8ef0c4;border-color:rgba(90,235,180,.40);background:rgba(60,220,160,.10)}
+.pln{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.plbtn{width:26px;height:26px;flex:0 0 auto;border-radius:8px;border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--fg);font-size:11px;cursor:pointer}
+.plbtn:hover{border-color:var(--a);color:var(--a)}
+.plbtn.del:hover{border-color:#ff7a8a;color:#ff7a8a}
+.plempty{font-size:12px;color:var(--dim);padding:8px 2px}
+.plcount{font-size:10px;color:var(--dim);font-weight:400;margin-left:6px}
 /* help / system */
 .hlpTabs{display:flex;gap:6px;margin-bottom:12px;flex-wrap:wrap}
 .hgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:9px}
@@ -338,6 +360,7 @@ body.mixon .mixrow{display:flex}
 <div id="app" class="nocam">
   <video id="cam" playsinline muted></video>
   <canvas id="fx"></canvas>
+  
   <div id="vig"></div>
 
   <div id="top">
@@ -421,6 +444,7 @@ body.mixon .mixrow{display:flex}
       <span class="lbl">Preset</span><select id="orgPreset"></select>
       <button id="pnoDraw" title="Tampilkan drawbar">Drawbar</button>
       <button id="mixBtn" title="Volume dan efek tiap alat">Mixer</button>
+      <button id="pnoReset" title="Kembalikan ukuran tuts, letak panel, dan setelan musik ke default">↺ Default</button>
       <span class="lbl">Ukuran</span><input id="keySize" type="range" min="70" max="160" step="5" value="100" title="Besar tuts">
       <button id="panelPos" title="Letak panel">Penuh</button>
     </div>
@@ -433,6 +457,8 @@ body.mixon .mixrow{display:flex}
     <button class="dk" id="dkPiano" title="Organ pintar, drum, dan iringan otomatis"><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M7 6v7M12 6v7M17 6v7"/><rect x="5.6" y="6" width="2.4" height="4" fill="currentColor" stroke="none"/><rect x="10.6" y="6" width="2.4" height="4" fill="currentColor" stroke="none"/><rect x="15.6" y="6" width="2.4" height="4" fill="currentColor" stroke="none"/></svg><span>Organ</span></button>
     <button class="dk" id="dkGitar" title="Gitar: fretboard, akor, strum"><svg viewBox="0 0 24 24"><path d="M14 3l7 7-2 2-7-7z"/><path d="M12 8l-7 7v4h4l7-7"/><circle cx="6.5" cy="17.5" r="1"/></svg><span>Gitar</span></button>
     <button class="dk" id="dkDrum" title="Drum: kit visual dan pola iringan"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="8" rx="8" ry="3.2"/><path d="M4 8v8c0 1.8 3.6 3.2 8 3.2s8-1.4 8-3.2V8"/><path d="M9 11v6M15 11v6"/></svg><span>Drum</span></button>
+    <button class="dk" id="dkPlaylist" title="Playlist dan link YouTube"><svg viewBox="0 0 24 24"><path d="M4 6h11M4 11h11M4 16h7"/><path d="M16 12l6 3.5-6 3.5z"/></svg><span>Playlist</span></button>
+    <button class="dk" id="dkSSTog" title="Aktifkan atau nonaktifkan screensaver otomatis"><svg viewBox="0 0 24 24"><path d="M12 3v9"/><path d="M6.5 6.5a7.5 7.5 0 1 0 11 0"/></svg><span id="ssTogLbl">SS Aktif</span></button>
     <button class="dk" id="dkSound"><svg viewBox="0 0 24 24"><path d="M4 9v6h4l5 4V5L8 9z"/><path d="M16 9a4 4 0 010 6M18.5 6.5a8 8 0 010 11"/></svg><span>Suara</span></button>
     <button class="dk" id="dkSet"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19 12a7 7 0 00-.1-1.2l2-1.5-2-3.4-2.3.9a7 7 0 00-2-1.2L14 3h-4l-.6 2.6a7 7 0 00-2 1.2l-2.3-.9-2 3.4 2 1.5A7 7 0 005 12c0 .4 0 .8.1 1.2l-2 1.5 2 3.4 2.3-.9a7 7 0 002 1.2L10 21h4l.6-2.6a7 7 0 002-1.2l2.3.9 2-3.4-2-1.5c.1-.4.1-.8.1-1.2z"/></svg><span>Atur</span></button>
     <button class="dk" id="dkChat"><svg viewBox="0 0 24 24"><path d="M4 5h16v11H9l-5 4z"/><path d="M8 9h8M8 12h5"/></svg><span>Chatbot</span></button>
@@ -474,6 +500,11 @@ body.mixon .mixrow{display:flex}
       <div class="sw"><span>Senar bergetar mengikuti musik</span><input type="checkbox" id="sReact"></div>
       <div class="row"><label>Sensitivitas</label><input id="sSens" type="range" min="10" max="300"><output></output></div>
     </div>
+    <div class="grp"><h4>Animasi Musik</h4>
+      <div class="sw"><span>Animasi nada &amp; akor mengikuti irama</span><input type="checkbox" id="sMv"></div>
+      <div class="row"><label>Intensitas animasi</label><input id="sMvInt" type="range" min="0" max="100" step="5"><output></output></div>
+      <div class="row"><label>Gaya visual</label><select id="sMvStyle"><option value="neon">Neon futuristik</option><option value="aurora">Aurora lembut</option><option value="grid">Grid hologram</option></select></div>
+    </div>
     <div class="grp"><h4>Tampilan</h4>
       <div class="row"><label>Kecerahan kamera</label><input id="sCamB" type="range" min="0" max="100"><output></output></div>
       <div class="sw"><span>Tampilkan kerangka tangan</span><input type="checkbox" id="sSkel"></div>
@@ -494,6 +525,34 @@ body.mixon .mixrow{display:flex}
     <input type="file" id="mFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" hidden>
     <div class="grp" style="margin-top:18px"><h4>Daftar putar sesi ini</h4><div id="plist" style="font-size:13px;color:var(--dim)">Kosong.</div></div>
     <div class="grp"><h4>Lagu demo</h4><p style="color:var(--dim);font-size:12.5px;margin:0">Lagu demo dibuat langsung oleh synthesizer di aplikasi (progresi akor lembut + melodi pentatonik), jadi tidak butuh berkas apa pun.</p></div>
+  </div>
+</div></div>
+
+
+<!-- PLAYLIST & YOUTUBE -->
+<div class="ov" id="ovPl"><div class="card">
+  <header><h3><small>PLAYLIST</small>Antrean lagu dan video</h3><button class="x" data-close>✕</button></header>
+  <div class="body">
+    <p style="color:var(--dim);margin-top:0">Tambahkan berkas audio dari perangkat, atau tempel link YouTube untuk mengiringi senar. Berkas lokal hanya berlaku untuk sesi ini, sedangkan link YouTube tersimpan otomatis.</p>
+    <div class="ytadd">
+      <input id="ytUrl" type="text" inputmode="url" autocomplete="off" placeholder="Tempel link YouTube, mis. https://youtu.be/xxxxxxx">
+      <button class="btn pri" id="ytAdd">Tambah</button>
+    </div>
+    <div class="btns">
+      <button class="btn" id="plPick">Pilih lagu dari perangkat</button>
+      <button class="btn" id="plAll">Putar semua</button>
+      <button class="btn" id="plStop">Hentikan</button>
+      <button class="btn" id="plClear">Kosongkan</button>
+    </div>
+    <input type="file" id="plFile" accept="audio/*,.mp3,.wav,.ogg,.m4a,.flac,.aac" multiple hidden>
+    <div class="ytrow">
+      <label for="ytBpm">Tempo animasi untuk YouTube</label>
+      <input id="ytBpm" type="number" min="50" max="180" step="1" value="100">
+      <span>BPM</span>
+    </div>
+    <p class="note">Audio YouTube tidak bisa dibaca langsung oleh browser, jadi animasi nada dan akor mengikuti tempo perkiraan di atas. Untuk animasi yang benar-benar mengikuti irama, gunakan berkas audio atau lagu demo.</p>
+    <div class="ytbox" id="ytBox"><div id="ytWrap"></div></div>
+    <div class="grp" style="margin-top:14px"><h4>Daftar putar <span id="plCount" class="plcount">0 lagu</span></h4><div id="plFull"></div></div>
   </div>
 </div></div>
 
@@ -555,7 +614,7 @@ body.mixon .mixrow{display:flex}
       <a href="https://web.facebook.com/m.hartadi/" target="_blank" rel="noopener noreferrer">🔵 Facebook: m.hartadi</a>
       <a href="https://wa.me/6282231036047" target="_blank" rel="noopener noreferrer">🟢 WhatsApp: 0822-3103-6047</a>
     </div>
-    <p style="font-size:12px;color:var(--dim);margin:12px 0 0">Air Strings Pro v1.6: senar cahaya interaktif berbasis pelacakan tangan, dengan musik, asisten cerdas, Bumi 3D dan antarmuka holografik.</p>
+    <p style="font-size:12px;color:var(--dim);margin:12px 0 0">Air Strings Pro v1.9: senar cahaya interaktif berbasis pelacakan tangan, dengan musik, asisten cerdas, Bumi 3D dan antarmuka holografik.</p>
   </div>
 </div></div>
 
@@ -593,7 +652,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clear
 function setStatus(t,c){const s=$('status');s.textContent=t;s.className=c||''}
 
 /* ---------- settings ---------- */
-const DEF={tension:60,damp:12,thick:3,glow:14,spark:5,max:16,pal:0,scale:'pent',root:0,timbre:'pluck',vol:80,rev:35,pad:true,arp:false,react:true,sens:120,camB:70,skel:true,trail:true,idle:true,mirror:true,hint:true,pinch:0.42,cut:true};
+const DEF={tension:60,damp:12,thick:3,glow:14,spark:5,max:16,pal:0,scale:'pent',root:0,timbre:'pluck',vol:80,rev:35,pad:true,arp:false,react:true,sens:120,camB:70,skel:true,trail:true,mvOn:true,mvInt:60,mvStyle:'neon',keyScale:100,panelPos:'full',mixOrgan:80,mixGuitar:85,mixDrum:80,mixAcc:70,orgOct:3,orgShift:0,orgPreset:'jazz',orgStyle:'pop',orgTempo:92,orgAccVol:70,orgRotary:1,orgDelay:false,pianoGuide:true,orgTab:'organ',idle:true,mirror:true,hint:true,pinch:0.42,cut:true};
 let S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('as_settings')||'{}'))}catch(e){}
 function saveS(){try{localStorage.setItem('as_settings',JSON.stringify(S))}catch(e){}}
@@ -718,18 +777,22 @@ function loadFile(f){
   const el=mediaSetup();if(!el)return;
   stopDemoSong();
   const url=URL.createObjectURL(f);
-  M.list.push({name:f.name.replace(/\.[^.]+$/,''),url,size:f.size});
+  M.list.push({type:'file',name:f.name.replace(/\.[^.]+$/,''),url,size:f.size});
   playIndex(M.list.length-1);renderPlist();
 }
 function playIndex(i){
-  const el=mediaSetup();if(!el||!M.list[i])return;
+  const it=M.list[i];if(!it)return;
+  if(it.type==='yt'){if(typeof ytPlay==='function'){ytPlay(i);return}}
+  if(typeof ytStop==='function')ytStop();
+  const el=mediaSetup();if(!el)return;
   stopDemoSong();M.idx=i;el.src=M.list[i].url;
   el.play().then(()=>{showMbar(M.list[i].name,'Lagu impor · senar bereaksi pada musik');toast('Memutar: '+M.list[i].name)}).catch(()=>{toast('Ketuk tombol putar untuk memulai');showMbar(M.list[i].name,'Tekan putar')});
   renderPlist();
 }
 function nextTrack(){if(M.list.length>1)playIndex((M.idx+1)%M.list.length)}
 function showMbar(t,s){$('mbar').classList.add('on');$('mTitle').textContent=t;$('mSub').textContent=s}
-function renderPlist(){
+function renderPlist(){if(typeof plRender==='function'){plRender();return}
+  
   const p=$('plist');if(!M.list.length){p.textContent='Kosong.';return}
   p.innerHTML='';M.list.forEach((s,i)=>{const b=document.createElement('button');b.className='btn';b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;'+(i===M.idx?'border-color:var(--a)':'');b.textContent=(i===M.idx?'▶ ':'')+(i+1)+'. '+s.name;b.onclick=()=>playIndex(i);p.appendChild(b)});
 }
@@ -753,7 +816,7 @@ function startDemoSong(){
 }
 function playDemo(f,v,d,tm,p){const old=S.vol;playNote(f,v*.8,d,p,tm)}
 function stopDemoSong(){M.demo=false;clearTimeout(M.demoT)}
-function stopAllMusic(){stopDemoSong();if(M.el){M.el.pause();M.el.currentTime=0}setPlayIc(false);$('mbar').classList.remove('on');toast('Lagu dihentikan')}
+function stopAllMusic(){stopDemoSong();if(M.el){M.el.pause();M.el.currentTime=0}if(typeof ytStop==='function')ytStop();setPlayIc(false);$('mbar').classList.remove('on');toast('Lagu dihentikan')}
 /* music analysis -> bands */
 const fftBuf=new Uint8Array(256);
 function analyse(){
@@ -922,6 +985,7 @@ function frame(now){
   if(typeof handPad!=='undefined'&&handPad.level>.01){padLevel=lerp(padLevel,Math.max(lvl,handPad.level),.1);hx=handPad.x;hy=handPad.y}
   padLevel=lerp(padLevel,lvl,.08);padUpdate(padLevel,hx,1-hy);
   drawHands(now);
+  if(typeof mvDraw==='function'){try{mvDraw(dt,now)}catch(e){}}
   requestAnimationFrame(frame);
 }
 requestAnimationFrame(frame);
@@ -1494,6 +1558,23 @@ async function ask(q){
     openOv('ovApps');$('appQ').value=term;appCat='SEMUA';renderApps();
     th.innerHTML='<h5>Ringkasan</h5><p>Direktori My Aplikasi dibuka'+(term?' dengan pencarian <b>'+esc(term)+'</b>':'')+'. Tersedia '+XR_APPS.length+' aplikasi.</p>';busy=false;return;
   }
+  if(/(matikan|nonaktifkan|hentikan)\s*(screensaver|layar bumi)/.test(low)||/screensaver\s*(off|mati)/.test(low)){
+    if(S.idle){S.idle=false;saveS();if(typeof ssSync==='function')ssSync();if(ssOn)ssStop()}
+    th.innerHTML='<p>Screensaver otomatis <b>dinonaktifkan</b>. Tekan tombol SS di menu bawah untuk menyalakan lagi.</p>';busy=false;return;
+  }
+  if(/(aktifkan|nyalakan|hidupkan)\s*(screensaver|layar bumi)/.test(low)||/screensaver\s*(on|aktif)/.test(low)){
+    S.idle=true;saveS();if(typeof ssSync==='function')ssSync();
+    th.innerHTML='<p>Screensaver otomatis <b>diaktifkan</b>. Akan muncul sendiri setelah layar diam 4 menit.</p>';busy=false;return;
+  }
+  if(/(playlist|daftar putar)/.test(low)){
+    if(typeof plRender==='function'){plRender();openOv('ovPl')}
+    th.innerHTML='<h5>Daftar putar</h5><p>Panel Playlist dibuka. Tempel link YouTube atau pilih berkas audio untuk mengiringi senar.</p>';busy=false;return;
+  }
+  const ytm=q.match(/(https?:\/\/[^\s]*youtu[^\s]*)/i);
+  if(ytm&&typeof ytParse==='function'){
+    const id=ytParse(ytm[1]);
+    if(id){openOv('ovPl');$('ytUrl').value=ytm[1];plAddYt();th.innerHTML='<p>Link YouTube ditambahkan ke daftar putar.</p>';busy=false;return}
+  }
   if(/(buka|putar|mulai).*(screensaver|bumi)/.test(low)){th.innerHTML='<p>Membuka screensaver Bumi…</p>';setTimeout(()=>{closeAll();ssStart()},500);busy=false;return}
   if(/hapus.*senar|bersihkan/.test(low)){clearStrings();th.innerHTML='<p>Semua senar dihapus.</p>';busy=false;return}
   if(/(jam|pukul|tanggal|hari ini|hijriyah|hijriah)/.test(low)){const d=new Date();th.innerHTML='<h5>Ringkasan</h5><p>'+HARI[d.getDay()]+', '+d.getDate()+' '+BLN[d.getMonth()]+' '+d.getFullYear()+' pukul '+pad2(d.getHours())+'.'+pad2(d.getMinutes())+' WIB.<br>Hijriyah: '+hijri(d)+'.</p>';busy=false;return}
@@ -1558,8 +1639,8 @@ addEventListener('dragover',e=>e.preventDefault());
 addEventListener('drop',e=>{e.preventDefault();const fl=[...(e.dataTransfer.files||[])].filter(f=>/audio|\.(mp3|wav|ogg|m4a|flac|aac)$/i.test(f.type+f.name));if(fl.length)fl.forEach(loadFile)});
 
 /* settings UI */
-const RANGES=[['sTension','tension',''],['sDamp','damp',''],['sThick','thick',' px'],['sGlow','glow',''],['sSpark','spark',''],['sMax','max',''],['sVol','vol','%'],['sRev','rev','%'],['sSens','sens','%'],['sCamB','camB','%']];
-const CHECKS=[['sPad','pad'],['sArp','arp'],['sReact','react'],['sSkel','skel'],['sTrail','trail'],['sIdle','idle'],['sMirror','mirror'],['sCut','cut']];
+const RANGES=[['sTension','tension',''],['sDamp','damp',''],['sThick','thick',' px'],['sGlow','glow',''],['sSpark','spark',''],['sMax','max',''],['sVol','vol','%'],['sRev','rev','%'],['sMvInt','mvInt','%'],['sSens','sens','%'],['sCamB','camB','%']];
+const CHECKS=[['sPad','pad'],['sArp','arp'],['sReact','react'],['sSkel','skel'],['sTrail','trail'],['sIdle','idle'],['sMirror','mirror'],['sCut','cut'],['sMv','mvOn']];
 function fillSel(id,obj,key){const s=$(id);s.innerHTML='';Object.keys(obj).forEach(k=>{const o=document.createElement('option');o.value=k;o.textContent=typeof obj[k]==='string'?obj[k]:obj[k].n;s.appendChild(o)});s.onchange=()=>{S[key]=s.value;saveS()}}
 fillSel('sScale',SCALES,'scale');fillSel('sTimbre',TIMBRES,'timbre');
 (function(){const s=$('sRoot');ROOTS.forEach((r,i)=>{const o=document.createElement('option');o.value=i;o.textContent=r;s.appendChild(o)});s.onchange=()=>{S.root=+s.value;saveS();playNote(noteFreq(0,1),.5,.8,0)}})();
@@ -1572,10 +1653,13 @@ function syncUI(){
   const pe=$('sPinch');pe.value=Math.round(S.pinch*100);pe.nextElementSibling.textContent=pe.value+'%';
   RANGES.forEach(([id,key,u])=>{const el=$(id);el.value=S[key];el.nextElementSibling.textContent=S[key]+u});
   CHECKS.forEach(([id,key])=>$(id).checked=!!S[key]);
+  if($('sMvStyle'))$('sMvStyle').value=S.mvStyle||'neon';
   $('sScale').value=S.scale;$('sTimbre').value=S.timbre;$('sRoot').value=S.root;
   [...$('pal').children].forEach((b,i)=>b.classList.toggle('on',i===S.pal));
 }
-$('sReset').onclick=()=>{S=Object.assign({},DEF);saveS();syncUI();applyAudioS();applyCamB();applyMirror();toast('Pengaturan dikembalikan')};
+$('sReset').onclick=()=>{S=Object.assign({},DEF);saveS();syncUI();applyAudioS();applyCamB();applyMirror();
+  if(typeof musicReset==='function')musicReset(true);
+  toast('Semua pengaturan dikembalikan ke default')};
 $('sHelp').onclick=()=>{closeAll();$('hint').classList.remove('gone')};
 syncUI();applyCamB();applyMirror();
 if(location.hash==='#demo'){setTimeout(startDemo,1200)}
@@ -1637,7 +1721,11 @@ const hm={
     ['hLvl','Level musik','%','Rata-rata energi seluruh pita frekuensi dari lagu yang diputar. Mengendalikan seberapa kuat senar ikut bergetar.'],
     ['hBass','Bass','%','Energi frekuensi rendah (di bawah sekitar 300 Hz). Memberi dentuman pada getaran senar.'],
     ['hCtx','Mesin audio','', 'Status Web Audio. "running" berarti siap berbunyi. Bila "suspended", ketuk layar sekali.'],
-    ['hSong','Lagu','', 'Lagu impor atau lagu demo yang sedang diputar, atau kosong bila tidak ada.'],
+    ['hSong','Lagu','', 'Lagu impor, video YouTube, atau lagu demo yang sedang diputar, atau kosong bila tidak ada.'],
+    ['hPlCount','Isi daftar putar','', 'Jumlah lagu dan video di daftar putar. Berkas lokal berlaku untuk sesi ini, link YouTube tersimpan otomatis.'],
+    ['hPlYt','Video YouTube','', 'Status pemutar YouTube: siap, memutar, atau tidak aktif. Animasi nada mengikuti tempo perkiraan karena audio YouTube tidak bisa dibaca browser.'],
+    ['hSsOn','Screensaver otomatis','', 'Aktif berarti screensaver Bumi muncul sendiri setelah layar diam 4 menit. Nonaktif berarti tidak akan muncul sendiri.'],
+    ['hMvBpm','Tempo lagu',' BPM','Tempo yang terbaca dari irama lagu. Untuk YouTube dipakai tempo perkiraan yang Anda atur sendiri.'],
     ['hScale','Tangga nada','', 'Kumpulan nada yang dipakai senar. Pentatonik hampir tidak pernah fals.'],
     ['hVol','Volume senar','%','Volume bunyi petikan, terpisah dari volume lagu di panel lagu.']
   ],
@@ -1651,7 +1739,7 @@ const hm={
 function hCard(id,name,unit,desc,bar){return '<div class="hc"><div class="n">'+name+'</div><div class="v"><span id="'+id+'">–</span><small>'+unit+'</small></div>'+(bar?'<div class="bar2"><i id="'+id+'B"></i></div>':'')+'<p>'+desc+'</p></div>'}
 function hlpBuild(){
   $('hmStr').innerHTML=hm.str.map(r=>hCard(r[0],r[1],r[2],r[3],['hStr','hAmp','hPinch'].includes(r[0]))).join('');
-  $('hmAud').innerHTML=hm.aud.map(r=>hCard(r[0],r[1],r[2],r[3],['hLvl','hBass','hVol'].includes(r[0]))).join('');
+  $('hmAud').innerHTML=hm.aud.map(r=>hCard(r[0],r[1],r[2],r[3],['hLvl','hBass','hVol','hPlCount','hPlYt','hSsOn'].includes(r[0]))).join('');
   $('hmPerf').innerHTML=hm.perf.map(r=>hCard(r[0],r[1],r[2],r[3],r[0]==='hFps')).join('');
   const gl=[
    ['Nada senar','Dihitung dari panjang senar: <code>nada = 1 - panjang / diagonal layar</code>, lalu dipetakan ke 3 oktaf pada tangga nada terpilih.'],
@@ -1667,6 +1755,10 @@ function hlpBuild(){
    ['Bus per alat','Organ, gitar, drum, dan iringan masing-masing punya jalur audio sendiri: satu fader, satu kompresor, dan porsi gema sendiri. Karena tidak berbagi jalur, efek satu alat tidak merusak alat lain.'],
    ['Ekor efek diredam','Saat berganti alat, jalur audio diredam sekitar 120 milidetik lalu dibuka lagi. Gema, delay, dan sisa feedback tidak menumpuk ke alat berikutnya.'],
    ['Umpan balik gitar','Senar gitar disintesis Karplus-Strong: derau pendek masuk ke delay sepanjang satu periode nada, lalu diperkuat dan disaring. Kekuatan umpan balik diturunkan untuk nada tinggi agar tidak berbunyi memanjang seperti delay.'],
+   ['Reset setelan musik','Tombol ↺ Default di panel musik mengembalikan ukuran tuts ke 100 persen, letak panel ke penuh, oktaf 3 tanpa geseran, drawbar Jazz, rotary Slow, gaya Pop, tempo 92 BPM, volume iringan 70, dan semua fader mixer ke nilai awal. Tombol Kembalikan default di panel Atur melakukan hal yang sama untuk seluruh aplikasi.'],
+   ['Daftar putar dan YouTube','Tombol Playlist menyimpan antrean lagu. Berkas audio dari perangkat hanya berlaku selama sesi karena dibaca langsung dari memori browser. Link YouTube disimpan di perangkat dan diputar lewat pemutar YouTube di dalam aplikasi.'],
+   ['Animasi untuk YouTube','Browser tidak boleh membaca suara dari pemutar YouTube, jadi nada, cincin ketukan, dan spektrum mengikuti tempo perkiraan yang diatur di panel Playlist. Untuk animasi yang benar-benar mengikuti irama, pakai berkas audio atau lagu demo.'],
+   ['Screensaver otomatis','Tombol SS Aktif/SS Off di menu bawah menyalakan atau mematikan screensaver otomatis. Saat dimatikan, screensaver yang sedang berjalan langsung ditutup dan tidak muncul sendiri lagi.'],
    ['Privasi','Video kamera diproses di perangkat oleh MediaPipe. Tidak ada gambar kamera atau lagu yang dikirim ke server.']
   ];
   if(typeof hlpPianoCards==='function')hlpPianoCards();
@@ -1685,6 +1777,9 @@ function sysInfo(){
     ['WebGL (Bumi 3D)',webgl,webgl?gpu:'Tidak tersedia, Bumi 3D tidak tampil'],
     ['three.js',!!window.THREE,window.THREE?'r'+(THREE.REVISION||'128'):'Gagal dimuat dari CDN'],
     ['Penyimpanan lokal',(()=>{try{localStorage.setItem('_t','1');localStorage.removeItem('_t');return true}catch(e){return false}})(),'Menyimpan pengaturan dan video Programmer kustom'],
+    ['Daftar putar',true,(typeof M!=='undefined'?M.list.length+' lagu':'0 lagu')],
+    ['YouTube',(typeof PL!=='undefined'&&!!PL.ready)?true:false,(typeof PL!=='undefined'&&PL.ready)?'Pemutar siap':'Belum dipakai. Tambah link di Playlist'],
+    ['Screensaver otomatis',!!S.idle,S.idle?'Aktif, muncul setelah diam 4 menit':'Nonaktif'],
     ['Bus audio per alat',(typeof MIX!=='undefined'&&Object.keys(MIX).length>=4),(typeof MIX!=='undefined'&&Object.keys(MIX).length?Object.keys(MIX).join(', '):'Belum dibuat. Buka panel musik')],
     ['Ekor efek (tail)',true,'Otomatis diredam saat berganti alat agar gema dan delay tidak bertumpuk'],
     ['Layar',true,innerWidth+' x '+innerHeight+' px, skala '+(window.devicePixelRatio||1)],
@@ -1717,6 +1812,9 @@ function hlpTick(){
   setT('hCtx',AE.ctx?AE.ctx.state:'belum mulai');
   const sn=M.demo?'Lagu demo':(M.el&&M.el.src&&!M.el.paused&&M.list[M.idx]?M.list[M.idx].name:'tidak ada');
   setT('hSong',sn.length>20?sn.slice(0,19)+'…':sn);
+  setT('hPlCount',(typeof M!=='undefined'?String(M.list.length):'0'));setB('hPlCount',Math.min(100,(typeof M!=='undefined'?M.list.length:0)*10));
+  setT('hPlYt',(typeof PL!=='undefined'&&PL.ready)?'siap':'tidak aktif');setB('hPlYt',(typeof PL!=='undefined'&&PL.ready)?100:0);
+  setT('hSsOn',S.idle?'aktif':'nonaktif');setB('hSsOn',S.idle?100:0);
   setT('hScale',SCALES[S.scale].n.split(' (')[0]);setT('hVol',S.vol+'%');setB('hVol',S.vol);
   setT('hFps',String(Math.round(fpsV)));setB('hFps',fpsV/60*100);
   setT('hMs',frameMs.toFixed(1));setT('hSpk',String(sparks.length));
@@ -2355,8 +2453,12 @@ function hlpPianoCards(){
     ['hMixDrm','Volume drum','%','Fader drum pada mixer, terpisah dari organ dan gitar.'],
     ['hMixAcc','Volume iringan','%','Fader iringan otomatis: bass dan akor pengiring.'],
     ['hRev','Ruang gema','%','Besar gema ruang untuk semua alat. Tiap alat punya porsi kirim sendiri, jadi gitar tidak ikut bergema sepanjang organ.'],
-    ['hBus','Bus audio aktif','','Jumlah jalur audio terpisah yang sedang aktif. Empat berarti organ, gitar, drum, dan iringan masing-masing punya jalur sendiri.']
-  ].map(r=>hCard(r[0],r[1],r[2],r[3],['hPnoVoices','hPnoRot','hPnoRec','hGtrFret','hMixOrg','hMixGtr','hMixDrm','hMixAcc','hRev','hBus'].includes(r[0]))).join('');
+    ['hBus','Bus audio aktif','','Jumlah jalur audio terpisah yang sedang aktif. Empat berarti organ, gitar, drum, dan iringan masing-masing punya jalur sendiri.'],
+    ['hMvBpm','Tempo terdeteksi',' BPM','Perkiraan tempo lagu yang dihitung dari naik turunnya energi bass. Muncul saat ada musik yang diputar, baik lagu impor, lagu demo, maupun alat musik.'],
+    ['hMvChord','Akor terdeteksi','','Akor yang sedang berbunyi, dibaca dari nada bass terkuat lalu dicocokkan dengan akor pada tangga nada aktif.'],
+    ['hMvStyle','Gaya animasi musik','','Gaya visual reaktif: Neon futuristik, Aurora lembut, atau Grid hologram.'],
+    ['hMvState','Animasi musik','','Status animasi nada dan akor. Aktif berarti nada terbang, cincin ketukan, spektrum radial, dan gelombang suara ikut bergerak mengikuti irama.']
+  ].map(r=>hCard(r[0],r[1],r[2],r[3],['hPnoVoices','hPnoRot','hPnoRec','hGtrFret','hMixOrg','hMixGtr','hMixDrm','hMixAcc','hRev','hBus','hMvBpm','hMvState'].includes(r[0]))).join('');
   host.appendChild(sec);host.appendChild(grid);
 }
 function hlpPianoTick(){
@@ -2382,6 +2484,12 @@ function hlpPianoTick(){
   setT('hRev',String(S.rev));setB('hRev',S.rev);
   const nb=(typeof MIX!=='undefined')?Object.keys(MIX).length:0;
   setT('hBus',String(nb)+' / 4');setB('hBus',nb/4*100);
+  if(typeof MV!=='undefined'){
+    setT('hMvBpm',MV.bpm>40?String(Math.round(MV.bpm)):'–');setB('hMvBpm',Math.min(100,MV.bpm/1.8));
+    setT('hMvChord',MV.chord||'–');
+    setT('hMvStyle',({neon:'Neon futuristik',aurora:'Aurora lembut',grid:'Grid hologram'})[S.mvStyle||'neon']);
+    setT('hMvState',S.mvOn?'aktif':'nonaktif');setB('hMvState',S.mvOn?100:0);
+  }
   if(PNO.rec){const s=Math.floor((performance.now()-PNO.recT0)/1000);setT('hPnoRec',String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0'));setB('hPnoRec',100)}
   else{setT('hPnoRec','siap');setB('hPnoRec',0)}
 }
@@ -2391,11 +2499,16 @@ try{KB.unshift({k:['organ','piano','keyboard','tuts','drum','iringan','akor','ch
   r:'Tekan tombol <b>Organ</b> di menu bawah. Ada dua tab: <b>Organ</b> untuk tuts dan <b>Drum</b> untuk kit drum visual. Tuts bisa digeser ke kiri dan kanan dengan tombol panah pada bilah <b>geser tuts</b>, tombol ◀ ▶, atau tombol panah keyboard, jadi seluruh jangkauan nada terbuka tanpa mengganti oktaf.',
   s:'Suara organ memakai <b>drawbar</b>: 9 slider harmonik dari 16 kaki sampai 1 kaki. Pilih preset Jazz, Penuh, Suling, Vokal, Gospel, atau Perkusi, lalu ubah drawbar sendiri. <b>Rotary</b> berpindah Stop, Slow, dan Fast seperti speaker Leslie. Tombol <b>Delay</b> menambah ruang gema.',
   c:'Panel <b>Iringan</b> memutar pola bass, akor, dan perkusi otomatis dalam 8 gaya: Pop, Rock, Dangdut, Waltz, Bossa, Ballad, Funk, dan March. Atur tempo 50 sampai 170 BPM dan volume iringan. Tekan <b>Spasi</b> untuk mulai atau berhenti.'})}catch(e){}
+try{KB.unshift({k:['animasi','visual','irama','beat','tempo','bpm','akor','chord','nada','futuristik','animasi musik'],
+  t:'Animasi musik reaktif',
+  r:'Saat lagu diputar, aplikasi membaca irama dan menampilkan animasi: nada terbang, cincin ketukan, spektrum radial, gelombang suara, serta nama akor dan tempo yang bergerak mengikuti musik. Animasi ini juga bereaksi saat Anda memainkan organ, gitar, atau drum.',
+  s:'Atur di panel <b>Atur</b> bagian <b>Animasi Musik</b>: nyalakan atau matikan, geser intensitas 0 sampai 100 persen, dan pilih gaya Neon futuristik, Aurora lembut, atau Grid hologram.',
+  c:'Tempo dihitung dari naik turunnya energi bass, lalu akor dibaca dari nada bass terkuat dan dicocokkan dengan akor tangga nada aktif.'})}catch(e){}
 try{KB.unshift({k:['mixer','volume','efek','bus','gema','reverb','tabrakan','delay','gitar','drum','terpisah'],
   t:'Mixer dan bus audio',
   r:'Organ, gitar, drum, dan iringan sekarang punya jalur suara sendiri, jadi efek satu alat tidak merusak alat lain. Buka tombol <b>Mixer</b> di panel musik untuk mengatur volume Organ, Gitar, Drum, Iringan, dan Ruang gema secara terpisah.',
   s:'Di menu utama ada tombol terpisah <b>Organ</b>, <b>Gitar</b>, dan <b>Drum</b>. Menekan tombol yang sedang aktif akan menutup panel. Saat berganti alat, sisa gema dan delay diredam otomatis agar tidak menumpuk.',
-  c:'Semua nilai mixer tersimpan otomatis. Di Help/System tab Metrik Langsung ada kartu volume tiap alat dan jumlah bus audio yang aktif.'})}catch(e){}
+  c:'Tombol <b>↺ Default</b> di panel mengembalikan ukuran tuts, letak panel, dan semua setelan musik ke awal. Semua nilai mixer tersimpan otomatis. Di Help/System tab Metrik Langsung ada kartu volume tiap alat dan jumlah bus audio yang aktif.'})}catch(e){}
 
 /* ===================== GITAR + TATA LETAK PANEL ===================== */
 const TUNING=[64,59,55,50,45,40];            // e4 B3 G3 D3 A2 E2 (atas ke bawah)
@@ -2667,6 +2780,550 @@ $('mixBtn').onclick=()=>{
   $('mixBtn').classList.toggle('on',on);
   if(on){buildMixer();setTimeout(measurePiano,240)}
 };
+
+/* ---------- reset setelan musik & ukuran tuts ---------- */
+const MDEF={keyScale:100,panelPos:'full',mixOrgan:80,mixGuitar:85,mixDrum:80,mixAcc:70,rev:35,
+  orgOct:3,orgShift:0,orgPreset:'jazz',orgStyle:'pop',orgTempo:92,orgAccVol:70,orgRotary:1,orgDelay:false,
+  pianoGuide:true,orgTab:'organ'};
+function musicReset(silent){
+  Object.assign(S,MDEF);saveS();
+  PNO.oct=3;PNO.shift=0;PNO.preset='jazz';PNO.style='pop';PNO.tempo=92;PNO.rotary=1;PNO.delay=false;
+  PNO.guide=true;PNO.chordIdx=0;PNO.drawOpen=false;PNO.tab='organ';
+  PNO.drawbars=(DBP.find(x=>x.k==='jazz')||DBP[0]).v.slice();
+  if(typeof accStop==='function')accStop();
+  if(typeof allNotesOff==='function')allNotesOff();
+  try{holdSet(false)}catch(e){}
+  document.body.classList.remove('drawon','mixon','drumtab','gitartab');
+  ['pnoDraw','mixBtn','pnoHold'].forEach(id=>{const e=$(id);if(e)e.classList.remove('on')});
+  if(typeof stopTails==='function')stopTails(160);
+  if($('accTempo')){$('accTempo').value=PNO.tempo;$('accBpm').textContent=PNO.tempo}
+  if($('accVol'))$('accVol').value=S.orgAccVol;
+  if($('pnoGuide'))$('pnoGuide').classList.add('on');
+  try{
+    fillStyles();fillPresets();buildDrawbars();buildMixer();applyLayout();
+    rotaryApply();delayApply();mixApply();applyAudioS();
+    if(document.body.classList.contains('pianomode')){setTab('organ');buildKeys();buildKit();buildFret()}
+  }catch(e){}
+  if(!silent)toast('Ukuran tuts, letak panel, dan setelan musik kembali ke default');
+}
+if($('pnoReset'))$('pnoReset').onclick=()=>{audioInit();musicReset(false)};
+
+/* ===================== MUSIC VISUALIZER: nada, akor, irama ===================== */
+const MV={an:null,spec:null,wave:null,on:true,style:'neon',int:60,
+  rings:[],notes:[],sparks:[],bassHist:[],onst:[],lastBeat:0,bpm:0,beat:0,
+  chord:null,chordT:0,chordPrev:null,level:0,bass:0,mid:0,high:0,kick:0,rot:0,lastDraw:0,
+  bpmLock:0,env:[],envT:[],tempoT:0,onstT:[],skip:0,slow:0,highAvg:0,synth:{on:false,bpm:100,last:0}};
+function mvInit(){
+  const ctx=audioInit();if(!ctx||MV.an)return;
+  try{
+    MV.an=ctx.createAnalyser();MV.an.fftSize=1024;MV.an.smoothingTimeConstant=.72;
+    AE.master.connect(MV.an);
+    MV.spec=new Uint8Array(MV.an.frequencyBinCount);
+    MV.wave=new Float32Array(MV.an.fftSize);
+  }catch(e){MV.an=null}
+}
+function mvColor(i){
+  const p=PALS[S.pal]||PALS[0];return p.c[(i===undefined?MV.beat:i)%p.c.length];
+}
+/* ---- analisis irama ---- */
+function mvAnalyse(){
+  if(MV.synth&&MV.synth.on){
+    const n2=performance.now(),beatMs=60000/(MV.synth.bpm||100);
+    if(n2-MV.synth.last>=beatMs){MV.synth.last=n2;MV.beat++;MV.kick=1;MV.bpm=MV.synth.bpm;if(S.mvOn)mvOnBeat(.8)}
+    MV.level=lerp(MV.level,.5+.22*Math.sin(n2/380),.3);
+    MV.bass=.35;MV.mid=.3;MV.high=.1;MV.highAvg=.05;MV.chord=null;
+    return;
+  }
+  if(!MV.an){MV.level*=.9;MV.bass*=.9;return}
+  MV.an.getByteFrequencyData(MV.spec);
+  MV.an.getFloatTimeDomainData(MV.wave);
+  const bin=AE.ctx.sampleRate/MV.an.fftSize;
+  const now=performance.now();
+  let b=0,n=0;for(let i=1;i<=10;i++){b+=MV.spec[i];n++}
+  b/=(n*255);
+  let m=0;for(let i=10;i<=70;i++)m+=MV.spec[i];m/=60*255;
+  let h=0;for(let i=70;i<=220;i++)h+=MV.spec[i];h/=150*255;
+  MV.bass=lerp(MV.bass,b,.45);MV.mid=lerp(MV.mid,m,.4);MV.high=lerp(MV.high,h,.35);
+  MV.level=lerp(MV.level,(MV.bass*1.6+MV.mid*1.1+MV.high*.8),.35);
+  MV.highAvg=lerp(MV.highAvg,MV.high,.06);
+  // envelope untuk tempo
+  MV.env.push(b);MV.envT.push(now/1000);
+  if(MV.env.length>300){MV.env.shift();MV.envT.shift()}
+  if(now-MV.tempoT>900){MV.tempoT=now;mvTempo()}
+  // onset adaptif
+  MV.bassHist.push(b);if(MV.bassHist.length>60)MV.bassHist.shift();
+  const avg=MV.bassHist.reduce((a,c)=>a+c,0)/MV.bassHist.length;
+  const thr=avg*1.36+.04;
+  if(b>thr&&b>.085&&now-MV.lastBeat>190){
+    const dt=now-MV.lastBeat;
+    MV.lastBeat=now;MV.beat++;
+    MV.onstT.push(now);if(MV.onstT.length>40)MV.onstT.shift();
+    MV.kick=Math.min(1,b*1.9);
+    if(dt>240&&dt<1400){
+      MV.onst.push(dt);if(MV.onst.length>9)MV.onst.shift();
+      const sorted=[...MV.onst].sort((x,y)=>x-y),med=sorted[Math.floor(sorted.length/2)];
+      const est=60000/med;
+      if(est>55&&est<190){MV.bpm=MV.bpm?MV.bpm*.7+est*.3:est;MV.bpmLock=now}
+    }
+    mvOnBeat(b);
+  }
+  if(MV.bpm&&now-MV.bpmLock>6000){MV.bpm*=.99}
+  // akor dari nada bass
+  if(now-MV.chordT>240){
+    MV.chordT=now;
+    let bi=1,bv=0;
+    for(let i=1;i<=14;i++){if(MV.spec[i]>bv){bv=MV.spec[i];bi=i}}
+    if(bv>62){
+      const f=bi*bin;
+      if(f>30){
+        const midi=Math.round(12*Math.log2(f/440)+69);
+        const pc=((midi%12)+12)%12;
+        const ch=chordsFor();
+        const found=ch.find(c=>c.pc===pc);
+        const name=found?found.name:NN[pc];
+        if(name!==MV.chord){
+          MV.chordPrev=MV.chord;MV.chord=name;
+          if(S.mvOn&&MV.level>.03){
+            const inten=(S.mvInt===undefined?60:S.mvInt)/100;
+            MV.rings.push({r:0,a:.7*inten+.1,c:mvColor(3),w:1.4});
+            for(let i=0;i<Math.round(10*inten);i++)mvSpark();
+          }
+        }
+      }
+    }
+  }
+}
+function mvTempo(){
+  const e=MV.env,t=MV.envT,n=e.length;
+  const nowMs=performance.now();
+  MV.onstT=MV.onstT.filter(x=>nowMs-x<2000);
+  if(MV.onstT.length<4){
+    if(nowMs-MV.lastBeat>3000)MV.bpm*=.85;
+    if(MV.bpm<35)MV.bpm=0;
+    return;
+  }
+  if(n<40||(t[n-1]-t[0])<1.8)return;
+  if(MV.highAvg<.012){MV.bpm*=.9;if(MV.bpm<35)MV.bpm=0;return}
+  const mean=e.reduce((a,c)=>a+c,0)/n;
+  const x=e.map(v=>v-mean);
+  let best=0,bestLag=0;const corr=[];
+  const maxLag=Math.min(130,n-10);
+  for(let lag=8;lag<=maxLag;lag++){
+    let s=0;for(let i=0;i<n-lag;i++)s+=x[i]*x[i+lag];
+    s/=(n-lag);corr[lag]=s;
+    if(s>best){best=s;bestLag=lag}
+  }
+  let vsum=0;for(let i=0;i<n;i++)vsum+=x[i]*x[i];
+  const varr=vsum/n;
+  if(!bestLag||best<=1e-7||varr<1e-7||best<varr*.22)return;
+  // ambil puncak tercepat yang hampir sekuat puncak tertinggi (hindari sub-harmonik)
+  let pick=bestLag;
+  for(let lag=9;lag<maxLag;lag++){
+    const c=corr[lag];
+    if(c>=best*.88&&c>=corr[lag-1]&&c>=corr[lag+1]){pick=lag;break}
+  }
+  bestLag=pick;
+  let lagRef=bestLag;
+  const c0=corr[bestLag-1],c1=corr[bestLag],c2=corr[bestLag+1];
+  if(c0!==undefined&&c2!==undefined){
+    const den=(c0-2*c1+c2);
+    if(Math.abs(den)>1e-12){
+      const d=clamp(.5*(c0-c2)/den,-.5,.5);
+      const dtAvg=(t[n-1]-t[0])/Math.max(1,n-1);
+      lagRef=bestLag+d;
+      const span0=t[n-1]-t[n-1-bestLag];
+      if(span0+ -d*dtAvg>0){ /* refined below */ }
+    }
+  }
+  const dtAvg=(t[n-1]-t[0])/Math.max(1,n-1);
+  const span=(t[n-1]-t[n-1-bestLag])+ (lagRef-bestLag)*dtAvg;
+  if(span<=0)return;
+  let bpm=60/span;
+  while(bpm>185)bpm/=2;
+  while(bpm<58)bpm*=2;
+  if(bpm>55&&bpm<190)MV.bpm=MV.bpm?MV.bpm*.6+bpm*.4:bpm;
+}
+function mvOnBeat(e){
+  const inten=(S.mvInt===undefined?60:S.mvInt)/100;
+  if(!S.mvOn)return;
+  MV.rings.push({r:0,a:.85*inten+.15,c:mvColor(),w:1+e*2.4});
+  if(MV.rings.length>10)MV.rings.shift();
+  const cnt=1+Math.round(e*2*inten);
+  for(let i=0;i<cnt;i++)mvNote();
+  for(let i=0;i<Math.round(e*8*inten);i++)mvSpark();
+}
+const GLYPH=['♪','♫','♩','♬','𝄞','♭','♯'];
+function mvNote(){
+  const w=innerWidth,h=innerHeight;
+  MV.notes.push({
+    x:w*(.12+Math.random()*.76),y:h*(.62+Math.random()*.18),
+    vy:-(28+Math.random()*54),sw:14+Math.random()*26,
+    ph:Math.random()*6.28,life:0,max:1.5+Math.random()*1.1,
+    size:14+Math.random()*20,c:mvColor(Math.floor(Math.random()*5)),
+    g:GLYPH[Math.floor(Math.random()*GLYPH.length)],rot:(Math.random()-.5)*.5
+  });
+  if(MV.notes.length>70)MV.notes.shift();
+}
+function mvSpark(){
+  const w=innerWidth,h=innerHeight,cx=w/2,cy=h*.78;
+  const a=Math.random()*6.28,r=10+Math.random()*60;
+  MV.sparks.push({x:cx+Math.cos(a)*r,y:cy+Math.sin(a)*r*.4,
+    vx:Math.cos(a)*(30+Math.random()*90),vy:Math.sin(a)*(14+Math.random()*40)-20,
+    life:0,max:.5+Math.random()*.7,c:mvColor(Math.floor(Math.random()*5))});
+  if(MV.sparks.length>90)MV.sparks.shift();
+}
+/* ---- gambar: memakai kanvas utama agar ringan ---- */
+function mvDraw(dt,now){
+  if(!g)return;
+  const on=!!S.mvOn;
+  MV.on=on;
+  mvInit();mvAnalyse();
+  const empty=!MV.rings.length&&!MV.notes.length&&!MV.sparks.length;
+  if(!on&&empty)return;
+  const W2=W||innerWidth,H2=H||innerHeight;
+  const inten=(S.mvInt===undefined?60:S.mvInt)/100;
+  const style=S.mvStyle||'neon';
+  const cx=W2/2,cy=H2*.78;
+  MV.kick*=.90;
+  if(on&&MV.level>.04&&Math.random()<dt*2.2*inten)mvNote();
+  g.save();
+  try{
+  g.globalCompositeOperation='lighter';
+  /* pulse pusat */
+  if(MV.kick>.14&&on){
+    const R=Math.min(W2,H2)*(.16+.10*MV.kick);
+    const gr=g.createRadialGradient(cx,cy,0,cx,cy,R);
+    gr.addColorStop(0,mvColor()+'2e');gr.addColorStop(.65,mvColor()+'10');gr.addColorStop(1,'#00000000');
+    g.fillStyle=gr;g.fillRect(cx-R,cy-R*.62,R*2,R*1.24);
+    MV.kick*=.82;
+  }
+  /* gelombang suara di bawah */
+  if(MV.wave&&MV.level>.02&&on){
+    g.beginPath();
+    const N=MV.wave.length,step=Math.max(1,Math.floor(N/180));
+    for(let i=0;i<N;i+=step){
+      const x=(i/N)*W2, y=H2-6-MV.wave[i]*38*inten;
+      i===0?g.moveTo(x,y):g.lineTo(x,y);
+    }
+    g.strokeStyle=mvColor(1)+'99';g.lineWidth=1.4;g.stroke();
+  }
+  /* spektrum radial */
+  if(MV.spec&&on&&style!=='grid'){
+    const bars=64,R=Math.min(W2,H2)*(style==='aurora'?.26:.21);
+    for(let i=0;i<bars;i++){
+      const idx=Math.floor(Math.pow(i/bars,1.5)*180)+2;
+      const v=(MV.spec[idx]||0)/255;
+      const ang=(i/bars)*6.283+MV.rot;
+      const len=(4+v*54*inten)*(style==='aurora'?1.3:1);
+      const x1=cx+Math.cos(ang)*R,y1=cy+Math.sin(ang)*R*.52;
+      const x2=cx+Math.cos(ang)*(R+len),y2=cy+Math.sin(ang)*(R+len)*.52;
+      g.beginPath();g.moveTo(x1,y1);g.lineTo(x2,y2);
+      g.strokeStyle=mvColor(i)+(style==='aurora'?'55':'aa');
+      g.lineWidth=style==='aurora'?3.2:1.6;g.stroke();
+    }
+    MV.rot+=dt*.12;
+  }
+  /* cincin ketukan */
+  MV.rings=MV.rings.filter(r=>r.a>.02);
+  MV.rings.forEach(r=>{
+    r.r+=dt*(240+380*inten);r.a*=Math.pow(.35,dt*1.9);
+    g.beginPath();
+    if(style==='grid'){
+      const sides=6,rad=r.r;
+      for(let i=0;i<=sides;i++){
+        const aa=(i/sides)*6.283-Math.PI/2;
+        const x=cx+Math.cos(aa)*rad,y=cy+Math.sin(aa)*rad*.52;
+        i?g.lineTo(x,y):g.moveTo(x,y);
+      }
+    }else{
+      g.ellipse(cx,cy,Math.max(1,r.r),Math.max(1,r.r*.52),0,0,6.283);
+    }
+    g.strokeStyle=r.c+Math.floor(r.a*255).toString(16).padStart(2,'0');
+    g.lineWidth=style==='aurora'?r.w*3:r.w;g.stroke();
+  });
+  /* nada terbang */
+  MV.notes=MV.notes.filter(n=>n.life<n.max);
+  MV.notes.forEach(n=>{
+    n.life+=dt;n.y+=n.vy*dt;n.ph+=dt*2.2;
+    const aa=Math.min(1,(n.max-n.life)/.6)*Math.min(1,n.life/.18);
+    const x=n.x+Math.sin(n.ph)*n.sw;
+    g.save();
+    g.translate(x,n.y);g.rotate(n.rot+Math.sin(n.ph*.7)*.18);
+    g.font='600 '+n.size+'px system-ui,sans-serif';
+    g.textAlign='center';g.textBaseline='middle';
+    g.fillStyle=n.c+Math.floor(aa*.22*255).toString(16).padStart(2,'0');
+    g.fillText(n.g,0,0);
+    g.fillStyle=n.c+Math.floor(aa*.95*255).toString(16).padStart(2,'0');
+    g.fillText(n.g,0,0);
+    g.restore();
+  });
+  /* percikan */
+  MV.sparks=MV.sparks.filter(sp=>sp.life<sp.max);
+  MV.sparks.forEach(sp=>{
+    sp.life+=dt;sp.x+=sp.vx*dt;sp.y+=sp.vy*dt;sp.vy+=40*dt;
+    const aa=1-sp.life/sp.max;
+    g.beginPath();g.arc(sp.x,sp.y,1.7*aa+.4,0,6.283);
+    g.fillStyle=sp.c+Math.floor(aa*200).toString(16).padStart(2,'0');g.fill();
+  });
+  /* akor + tempo + birama */
+  if(MV.chord&&MV.level>.015&&on){
+    const fade=clamp(MV.level*4,0,1)*inten;
+    const y=cy-Math.min(W2,H2)*.30;
+    g.textAlign='center';
+    g.font='700 '+Math.round(Math.min(54,Math.max(24,W2*.045)))+'px system-ui,sans-serif';
+    g.fillStyle='#ffffff'+(Math.floor(fade*.13*255).toString(16).padStart(2,'0'));
+    g.fillText(MV.chord,cx,y);
+    g.fillStyle=mvColor(2)+(Math.floor(fade*.9*255).toString(16).padStart(2,'0'));
+    g.fillText(MV.chord,cx,y);
+    if(MV.bpm>40){
+      g.font='600 11px ui-monospace,monospace';
+      g.fillStyle='#cfe6ff'+(Math.floor(fade*.65*255).toString(16).padStart(2,'0'));
+      g.fillText(Math.round(MV.bpm)+' BPM',cx,y+20);
+      const phase=((performance.now()/1000)*(MV.bpm/60))%4;
+      const act=Math.floor(phase);
+      for(let i=0;i<4;i++){
+        const dx=(i-1.5)*13;
+        g.beginPath();g.arc(cx+dx,y+33,i===act?2.9:1.7,0,6.283);
+        g.fillStyle=(i===act?mvColor(i):'#cfe6ff')+(Math.floor(fade*(i===act?.95:.3)*255).toString(16).padStart(2,'0'));
+        g.fill();
+      }
+    }
+    const rr=Math.min(120,Math.max(54,W2*.075));
+    g.beginPath();
+    g.arc(cx,y-8,rr,Math.PI*1.08,Math.PI*1.08+4.6,false);
+    g.strokeStyle=mvColor(4)+(Math.floor(fade*.5*255).toString(16).padStart(2,'0'));
+    g.lineWidth=1.2;g.stroke();
+  }
+  }finally{g.restore()}
+}
+/* ---- setelan ---- */
+if($('sMv'))$('sMv').checked=!!S.mvOn;
+if($('sMvInt')){$('sMvInt').value=S.mvInt===undefined?60:S.mvInt;$('sMvInt').nextElementSibling.textContent=($('sMvInt').value)+'%'}
+if($('sMvStyle'))$('sMvStyle').value=S.mvStyle||'neon';
+if($('sMv'))$('sMv').onchange=e=>{S.mvOn=e.target.checked;saveS();if(S.mvOn){audioInit();mvInit()}};
+if($('sMvInt'))$('sMvInt').oninput=e=>{S.mvInt=+e.target.value;saveS();e.target.nextElementSibling.textContent=S.mvInt+'%'};
+if($('sMvStyle'))$('sMvStyle').onchange=e=>{S.mvStyle=e.target.value;saveS()};
+
+/* ===================== PLAYLIST, YOUTUBE & SAKELAR SCREENSAVER ===================== */
+S.ytBpm=S.ytBpm===undefined?100:S.ytBpm;
+const PL={player:null,apiP:null,ready:false,synth:false};
+const PLKEY='as_playlist';
+/* ---------- util ---------- */
+function ytParse(u){
+  if(!u)return null;
+  u=String(u).trim();
+  if(/^[A-Za-z0-9_-]{11}$/.test(u))return u;
+  let m=u.match(/(?:youtube\.com\/watch\?[^#]*\bv=)([A-Za-z0-9_-]{11})/);
+  if(m)return m[1];
+  m=u.match(/youtu\.be\/([A-Za-z0-9_-]{11})/);
+  if(m)return m[1];
+  m=u.match(/youtube(?:-nocookie)?\.com\/(?:embed|shorts|live|v)\/([A-Za-z0-9_-]{11})/);
+  if(m)return m[1];
+  m=u.match(/[?&]v=([A-Za-z0-9_-]{11})/);
+  return m?m[1]:null;
+}
+function plSave(){
+  try{
+    const yt=M.list.filter(x=>x.type==='yt').map(x=>({type:'yt',id:x.id,name:x.name}));
+    localStorage.setItem(PLKEY,JSON.stringify(yt));
+  }catch(e){}
+}
+function plRestore(){
+  try{
+    const arr=JSON.parse(localStorage.getItem(PLKEY)||'[]');
+    arr.forEach(x=>{if(x&&x.id&&!M.list.some(y=>y.type==='yt'&&y.id===x.id))
+      M.list.push({type:'yt',id:x.id,name:x.name||('YouTube '+x.id),url:'https://youtu.be/'+x.id})});
+  }catch(e){}
+}
+/* ---------- YouTube IFrame API ---------- */
+function ytLoadApi(){
+  if(window.YT&&window.YT.Player)return Promise.resolve();
+  if(PL.apiP)return PL.apiP;
+  PL.apiP=new Promise((res,rej)=>{
+    const s=document.createElement('script');
+    s.src='https://www.youtube.com/iframe_api';s.async=true;
+    s.onerror=()=>rej(new Error('API YouTube tidak bisa dimuat'));
+    document.head.appendChild(s);
+    const t0=Date.now();
+    const iv=setInterval(()=>{
+      if(window.YT&&window.YT.Player){clearInterval(iv);res()}
+      else if(Date.now()-t0>10000){clearInterval(iv);rej(new Error('Waktu memuat API YouTube habis'))}
+    },250);
+  });
+  return PL.apiP;
+}
+function ytEnsure(){
+  if(PL.player&&typeof PL.player.loadVideoById==='function')return Promise.resolve(PL.player);
+  return ytLoadApi().then(()=>new Promise((res,rej)=>{
+    const wrap=$('ytWrap');if(!wrap)return rej(new Error('wadah video tidak ada'));
+    wrap.innerHTML='';const d=document.createElement('div');wrap.appendChild(d);
+    let done=false;
+    PL.player=new YT.Player(d,{
+      width:'100%',height:'100%',videoId:'',
+      playerVars:{autoplay:1,rel:0,modestbranding:1,playsinline:1,controls:1},
+      events:{
+        onReady:()=>{PL.ready=true;if(!done){done=true;res(PL.player)}},
+        onStateChange:e=>{
+          if(e.data===1){setPlayIc(true);plSynth(true)}
+          else if(e.data===2){setPlayIc(false);plSynth(false)}
+          else if(e.data===0){setPlayIc(false);plSynth(false);nextTrack()}
+        },
+        onError:()=>{toast('Video YouTube tidak bisa diputar di sini. Coba link lain atau buka di YouTube.');plSynth(false);setPlayIc(false)}
+      }
+    });
+    const poll=setInterval(()=>{
+      if(PL.player&&typeof PL.player.getPlayerState==='function'){
+        clearInterval(poll);PL.ready=true;
+        if(!done){done=true;res(PL.player)}
+      }
+    },300);
+    setTimeout(()=>{clearInterval(poll);if(!done){done=true;rej(new Error('Pemutar YouTube tidak siap'))}},9000);
+  }));
+}
+function plSynth(on){
+  PL.synth=on;
+  if(typeof MV!=='undefined'){MV.synth.on=!!on;MV.synth.bpm=S.ytBpm||100;MV.synth.last=0}
+  if(!on&&typeof MV!=='undefined'){MV.bpm=0;MV.level=0}
+}
+function ytFrame(it){
+  const w=$('ytWrap');if(!w)return;
+  w.innerHTML='<iframe src="https://www.youtube-nocookie.com/embed/'+it.id+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen style="width:100%;height:100%;border:0;border-radius:12px"></iframe>';
+  plSynth(true);setPlayIc(true);
+}
+function ytPlay(i){
+  const it=M.list[i];if(!it)return;
+  stopDemoSong();
+  if(M.el){M.el.pause();M.el.currentTime=0}
+  M.idx=i;
+  const yb=$('ytBox');if(yb)yb.classList.add('on');
+  showMbar(it.name,'YouTube · animasi mengikuti tempo '+ (S.ytBpm||100)+' BPM');
+  renderPlist();
+  plSynth(true);setPlayIc(true);
+  // berkas lokal (file://) memakai iframe langsung; situs https memakai IFrame API
+  if(location.protocol==='file:'){ytFrame(it);return}
+  ytEnsure().then(p=>{
+    if(!p)return;
+    p.loadVideoById(it.id);
+    try{p.playVideo()}catch(e){}
+    setTimeout(()=>{
+      let st=-1;try{st=p.getPlayerState()}catch(e){}
+      if(st!==1&&st!==3){toast('Tekan tombol putar pada video YouTube untuk mulai memutar')}
+    },2600);
+  }).catch(()=>{
+    ytFrame(it);
+    toast('Video diputar lewat jendela YouTube. Auto-lanjut hanya di versi situs.');
+  });
+}
+function ytStop(){
+  plSynth(false);
+  try{if(PL.player&&typeof PL.player.stopVideo==='function')PL.player.stopVideo()}catch(e){}
+  const w=$('ytWrap');if(w)w.innerHTML='';
+  const yb=$('ytBox');if(yb)yb.classList.remove('on');
+  PL.player=null;PL.ready=false;
+}
+/* ---------- daftar putar ---------- */
+function plRender(){
+  const box=$('plFull'),old=$('plist');
+  const rows=M.list.map((it,i)=>{
+    const kind=it.type==='yt'?'YT':(it.type==='demo'?'DEMO':'LOKAL');
+    const active=i===M.idx;
+    return '<div class="plrow'+(active?' on':'')+'">'+
+      '<span class="plb '+kind.toLowerCase()+'">'+kind+'</span>'+
+      '<span class="pln" title="'+String(it.name).replace(/"/g,'')+'">'+it.name+'</span>'+
+      '<button class="plbtn" data-act="play" data-i="'+i+'" title="Putar">▶</button>'+
+      '<button class="plbtn del" data-act="del" data-i="'+i+'" title="Hapus">✕</button>'+
+    '</div>';
+  }).join('');
+  if(box)box.innerHTML=M.list.length?rows:'<div class="plempty">Belum ada lagu. Tambahkan berkas atau tempel link YouTube.</div>';
+  if(old){
+    old.innerHTML=M.list.length?'': 'Kosong.';
+    if(M.list.length){
+      old.innerHTML='';
+      M.list.forEach((it,i)=>{
+        const b=document.createElement('button');b.className='btn';
+        b.style.cssText='display:block;width:100%;text-align:left;margin:4px 0;'+(i===M.idx?'border-color:var(--a)':'');
+        b.textContent=(i===M.idx?'▶ ':'')+(i+1)+'. '+it.name;
+        b.onclick=()=>playIndex(i);old.appendChild(b);
+      });
+    }
+  }
+  const cnt=$('plCount');if(cnt)cnt.textContent=M.list.length+' lagu';
+}
+function plAddYt(){
+  const inp=$('ytUrl');if(!inp)return;
+  const id=ytParse(inp.value);
+  if(!id){toast('Link YouTube tidak dikenali');inp.focus();return}
+  if(M.list.some(x=>x.type==='yt'&&x.id===id)){toast('Video ini sudah ada di daftar');return}
+  const it={type:'yt',id,name:'YouTube · '+id,url:'https://youtu.be/'+id};
+  M.list.push(it);inp.value='';
+  plSave();plRender();
+  toast('Ditambahkan ke daftar putar');
+  // ambil judul bila tersedia
+  fetch('https://noembed.com/embed?url=https://www.youtube.com/watch?v='+id)
+    .then(r=>r.json()).then(j=>{if(j&&j.title){it.name=j.title;plRender();plSave()}})
+    .catch(()=>{});
+  if(M.idx<0)playIndex(M.list.length-1);
+}
+function plAddFiles(files){
+  if(!files||!files.length)return;
+  let first=-1;
+  for(const f of files){
+    if(!/^audio\/|\.mp3$|\.wav$|\.ogg$|\.m4a$|\.flac$|\.aac$/i.test(f.type+' '+f.name))continue;
+    const url=URL.createObjectURL(f);
+    M.list.push({type:'file',name:f.name.replace(/\.[^.]+$/,''),url,size:f.size});
+    if(first<0)first=M.list.length-1;
+  }
+  if(first<0){toast('Berkas audio tidak dikenali');return}
+  plRender();playIndex(first);
+}
+function plRemove(i){
+  if(i<0||i>=M.list.length)return;
+  const wasCur=i===M.idx;
+  const it=M.list[i];
+  if(it.type==='yt'&&PL.player&&wasCur)ytStop();
+  if(it.url&&it.type==='file'){try{URL.revokeObjectURL(it.url)}catch(e){}}
+  M.list.splice(i,1);
+  if(M.idx>i)M.idx--;
+  else if(wasCur){M.idx=-1;if(M.el)M.el.pause();setPlayIc(false)}
+  plSave();plRender();
+}
+function plClear(){
+  stopAllMusic();
+  M.list.length=0;M.idx=-1;
+  ytStop();plSave();plRender();toast('Daftar putar dikosongkan');
+}
+/* ---------- sakelar screensaver ---------- */
+function ssSync(){
+  const lbl=$('ssTogLbl'),btn=$('dkSSTog');
+  const on=!!S.idle;
+  if(lbl)lbl.textContent=on?'SS Aktif':'SS Off';
+  if(btn)btn.classList.toggle('on',on);
+}
+function ssToggle(){
+  S.idle=!S.idle;saveS();ssSync();
+  if(!S.idle&&typeof ssOn!=='undefined'&&ssOn)ssStop();
+  toast(S.idle?'Screensaver otomatis diaktifkan':'Screensaver otomatis dinonaktifkan');
+}
+/* ---------- wiring ---------- */
+if($('dkPlaylist'))$('dkPlaylist').onclick=()=>{plRender();openOv('ovPl');const cur=M.list[M.idx];if(cur&&cur.type==='yt'){const yb=$('ytBox');if(yb)yb.classList.add('on')}};
+if($('dkSSTog'))$('dkSSTog').onclick=()=>ssToggle();
+if($('ytAdd'))$('ytAdd').onclick=plAddYt;
+if($('ytUrl'))$('ytUrl').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();plAddYt()}});
+if($('plPick'))$('plPick').onclick=()=>$('plFile').click();
+if($('plFile'))$('plFile').onchange=e=>{plAddFiles(e.target.files);e.target.value=''};
+if($('plAll'))$('plAll').onclick=()=>{if(!M.list.length){toast('Daftar putar masih kosong');return}playIndex(0)};
+if($('plStop'))$('plStop').onclick=()=>{stopAllMusic();ytStop();toast('Pemutaran dihentikan')};
+if($('plClear'))$('plClear').onclick=plClear;
+if($('plFull'))$('plFull').addEventListener('click',e=>{
+  const b=e.target.closest('.plbtn');if(!b)return;
+  const i=+b.dataset.i;
+  if(b.dataset.act==='play')playIndex(i);else plRemove(i);
+});
+if($('ytBpm')){
+  $('ytBpm').value=S.ytBpm;
+  $('ytBpm').oninput=e=>{S.ytBpm=clamp(+e.target.value||100,50,180);saveS();if(PL.synth&&MV.synth)MV.synth.bpm=S.ytBpm};
+}
+plRestore();plRender();ssSync();
 
 
 </script>
