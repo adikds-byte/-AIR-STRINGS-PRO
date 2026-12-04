@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Air Strings Pro v2.0 — Senar Cahaya di Udara</title>
+<title>Air Strings Pro v2.2 — Senar Cahaya di Udara</title>
 <meta name="description" content="Air Strings Pro: gambar senar cahaya di udara dengan gerakan tangan lewat kamera. Nada dinamis, impor lagu, chatbot pintar, Bumi 3D, kata bijak dan doa.">
 <style>
 :root{--bg:#04070f;--panel:rgba(10,16,32,.62);--line:rgba(120,170,255,.22);--fg:#eaf2ff;--dim:#8fa3c7;--a:#5eead4;--b:#a78bfa;--c:#f472b6;--ok:#4ade80;--bad:#fb7185}
@@ -176,11 +176,11 @@ body.pianomode #piano.pos-mid{transform:translate(-50%,0)}
 #pnoRec.rec{background:rgba(244,63,94,.22);border-color:#f43f5e;color:#ffe4e6;animation:pnoBlink 1.1s infinite}
 @keyframes pnoBlink{50%{opacity:.55}}
 .pkeys{position:relative;height:calc(var(--keyH) * var(--keyScale));display:flex;touch-action:none;user-select:none;-webkit-user-select:none;border-radius:9px;overflow:hidden;background:#05070d;border:1px solid rgba(120,170,255,.18)}
-.pw{flex:1 1 0;position:relative;background:linear-gradient(to bottom,#f8fbff 0%,#e6edf7 86%,#c9d5e5 100%);border-right:1px solid #a9b8cb;display:flex;align-items:flex-end;justify-content:center;padding-bottom:5px;font-size:9px;font-weight:600;color:#63748a;transition:background .06s,transform .06s;min-width:0}
+.pw{flex:1 1 0;position:relative;background:linear-gradient(to bottom,#f8fbff 0%,#e6edf7 86%,#c9d5e5 100%);border-right:1px solid #a9b8cb;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:2px;padding-bottom:5px;font-size:9px;font-weight:600;color:#63748a;transition:background .06s,transform .06s;min-width:0}
 .pw:last-child{border-right:0}
 .pw.down{background:linear-gradient(to bottom,#b7f7e3,#5eead4 70%,#2dd4bf);color:#053b33;transform:translateY(2px)}
 .pw.guide::after{content:'';position:absolute;bottom:17px;width:5px;height:5px;border-radius:50%;background:rgba(20,150,130,.55)}
-.pb{position:absolute;top:0;height:61%;background:linear-gradient(to bottom,#233049,#0a0f18 78%);border-radius:0 0 5px 5px;z-index:3;box-shadow:0 4px 7px rgba(0,0,0,.65),inset 0 -3px 0 rgba(255,255,255,.07);transition:background .05s,transform .05s}
+.pb{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:1px;padding-bottom:4px;position:absolute;top:0;height:61%;background:linear-gradient(to bottom,#233049,#0a0f18 78%);border-radius:0 0 5px 5px;z-index:3;box-shadow:0 4px 7px rgba(0,0,0,.65),inset 0 -3px 0 rgba(255,255,255,.07);transition:background .05s,transform .05s}
 .pb.down{background:linear-gradient(to bottom,#0e7490,#22d3ee);transform:translateY(1px)}
 .pb.guide{box-shadow:0 4px 7px rgba(0,0,0,.65),inset 0 -3px 0 rgba(94,234,212,.55)}
 .pkeys.hintoff .guide::after{display:none}
@@ -202,17 +202,61 @@ body.drawon .pdraw{height:72px;margin-bottom:6px}
 .dbar{display:flex;flex-direction:column;align-items:center;gap:1px;font-size:8px;color:var(--dim);line-height:1}
 .dbar input{writing-mode:vertical-lr;direction:rtl;-webkit-appearance:slider-vertical;appearance:slider-vertical;width:16px;height:46px;accent-color:#5eead4;background:transparent;cursor:pointer}
 .dbar b{color:var(--a);font-size:8px;font-variant-numeric:tabular-nums}
-.dkit{display:none;height:214px;padding:7px;border-radius:12px;background:radial-gradient(ellipse at 50% 130%,#10204a 0%,#070c18 62%,#03050b 100%);border:1px solid rgba(120,170,255,.18);touch-action:none;user-select:none}
-body.drumtab .dkit{display:grid;grid-template-columns:repeat(5,1fr);grid-template-rows:repeat(3,1fr);gap:5px;align-items:center;justify-items:center}
-body.drumtab #pkeys{display:none}
-.dpad{width:100%;max-width:94px;aspect-ratio:1;border-radius:50%;display:flex;align-items:center;justify-content:center;text-align:center;font-size:9px;font-weight:700;letter-spacing:.08em;color:#cfe6ff;background:radial-gradient(circle at 34% 28%,#2b3f63,#0f1a2e 72%);border:1px solid rgba(140,190,255,.3);box-shadow:inset 0 0 20px rgba(90,150,255,.16),0 7px 16px rgba(0,0,0,.55);transition:transform .07s ease,box-shadow .09s,border-color .09s;cursor:pointer}
-.dpad.kick{grid-column:span 2;max-width:196px;background:radial-gradient(circle at 34% 28%,#46305c,#160f24 72%);color:#e9d5ff}
-.dpad.metal{background:radial-gradient(circle at 34% 28%,#584a26,#1a1508 72%);color:#f7e7b5}
-.dpad.small{font-size:8px;letter-spacing:.04em;max-width:74px;opacity:.92}
-.dpad.hit{transform:scale(.9);border-color:#5eead4;box-shadow:0 0 28px rgba(94,234,212,.75),inset 0 0 24px rgba(94,234,212,.55)}
-.dpad span{pointer-events:none}
-.dinfo{font-size:9px;line-height:1.35;color:var(--dim);text-align:center}
-.dinfo b{display:block;color:var(--a);font-size:10px;letter-spacing:.06em}
+.pk{font-style:normal;font-size:8px;font-weight:700;line-height:1.35;letter-spacing:0;padding:0 4px;border-radius:4px;color:#5d7a99;background:rgba(13,32,54,.10);border:1px solid rgba(13,32,54,.14)}
+.pb .pk{color:#a9cdf0;background:rgba(255,255,255,.10);border-color:rgba(255,255,255,.16)}
+.pw.down .pk{color:#04352d;background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.5)}
+.pb.down .pk{color:#031a26;background:rgba(255,255,255,.6);border-color:rgba(255,255,255,.5)}
+.pw .nn,.pb .nn{font-size:8px;opacity:.8;letter-spacing:.02em}
+@media(max-width:640px){.pk{display:none}}
+/* ---- drum kit panggung ---- */
+.dkit{display:none;position:relative;height:clamp(270px,38vh,400px);border-radius:14px;
+  background:radial-gradient(ellipse at 50% 118%,#13264f 0%,#070c18 60%,#03050b 100%);
+  border:1px solid rgba(120,170,255,.18);overflow:hidden;touch-action:none;user-select:none;
+  --kw:clamp(48px,5vw,80px)}
+body.drumtab .dkit{display:block}
+body.drumtab #pkeys,body.drumtab #pDraw,body.drumtab .pgeser{display:none}
+.dstage{position:absolute;top:0;bottom:0;left:50%;transform:translateX(-50%);width:min(100%,900px)}
+.dkit::after{content:'';position:absolute;left:50%;bottom:-46px;transform:translateX(-50%);width:76%;height:130px;border-radius:50%;
+  background:radial-gradient(ellipse at 50% 0%,rgba(127,209,255,.12),rgba(127,209,255,.03) 45%,transparent 72%);pointer-events:none;z-index:0}
+.dkit::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:0;
+  background:radial-gradient(ellipse at 50% -10%,rgba(127,209,255,.13),transparent 58%),
+             repeating-linear-gradient(90deg,rgba(255,255,255,.022) 0 1px,transparent 1px 48px)}
+.dp{position:absolute;transform:translate(-50%,-50%);width:calc(var(--kw)*var(--s,1));height:calc(var(--kw)*var(--s,1));
+  border-radius:50%;display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:3;
+  background:radial-gradient(circle at 34% 26%,#3d5479,#111c30 72%);
+  border:1px solid rgba(150,200,255,.34);
+  box-shadow:0 8px 20px rgba(0,0,0,.55),inset 0 2px 7px rgba(255,255,255,.17);
+  transition:transform .07s,box-shadow .15s,border-color .15s}
+.dp::after{content:'';position:absolute;inset:9%;border-radius:50%;border:1px dashed rgba(255,255,255,.13);pointer-events:none}
+.dp.cym{height:auto;aspect-ratio:2.35/1;border-radius:50%;
+  background:radial-gradient(ellipse at 38% 20%,#a08a45,#5a4c1c 46%,#2a220a 100%);
+  border-color:rgba(255,225,140,.42);box-shadow:0 6px 16px rgba(0,0,0,.6),inset 0 2px 6px rgba(255,245,200,.28)}
+.dp.cym::after{inset:16%;border-style:solid;border-color:rgba(255,240,190,.20)}
+.dp.cym::before{content:'';position:absolute;left:50%;top:96%;width:2px;height:26px;margin-left:-1px;z-index:-1;
+  background:linear-gradient(rgba(150,175,205,.75),rgba(150,175,205,.05));pointer-events:none}
+.dp.kick::before{content:'';position:absolute;inset:14%;border-radius:50%;border:2px solid rgba(230,210,255,.16);pointer-events:none}
+.dp.kick{width:calc(var(--kw)*var(--s,1.45));height:calc(var(--kw)*var(--s,1.45));z-index:2;
+  background:radial-gradient(circle at 36% 26%,#5f3f7e,#1b1030 72%);border-color:rgba(200,160,255,.42);
+  box-shadow:0 12px 30px rgba(0,0,0,.65),inset 0 3px 10px rgba(220,190,255,.22)}
+.dp.small{width:calc(var(--kw)*var(--s,.8));height:calc(var(--kw)*var(--s,.8));z-index:4}
+.dp .dk{position:absolute;top:-7px;right:-6px;min-width:16px;height:16px;padding:0 4px;border-radius:5px;
+  background:#0a1120;border:1px solid rgba(127,209,255,.5);color:#bfe4ff;font-size:9.5px;font-weight:700;
+  line-height:14px;text-align:center;font-style:normal;letter-spacing:0;z-index:5}
+.dp.kick .nm{bottom:auto;top:50%;transform:translate(-50%,-50%);font-size:9.5px;letter-spacing:.14em;color:#e9dcff}
+.dp .nm{position:absolute;bottom:-12px;left:50%;transform:translateX(-50%);font-size:8px;letter-spacing:.08em;
+  color:#a8c9ea;white-space:nowrap;font-weight:700;text-shadow:0 1px 4px #000}
+.dp.hit{transform:translate(-50%,-50%) scale(.9);border-color:#5eead4;
+  box-shadow:0 0 28px rgba(94,234,212,.8),inset 0 0 22px rgba(94,234,212,.5)}
+.dkit.arrange .dp{cursor:grab;box-shadow:0 0 0 1px rgba(127,209,255,.55),0 8px 20px rgba(0,0,0,.55)}
+.dkit.arrange .dp::after{border-style:solid;border-color:rgba(127,209,255,.45)}
+.dkinfo{position:absolute;right:9px;top:7px;z-index:6;text-align:right;font-size:9px;line-height:1.35;color:var(--dim);pointer-events:none}
+.dkinfo b{display:block;color:var(--a);font-size:10px;letter-spacing:.06em}
+.dktool{display:none;gap:6px;justify-content:center;flex-wrap:wrap;margin-top:8px}
+body.drumtab .dktool{display:flex}
+.dktool button{padding:5px 11px;font-size:10.5px;letter-spacing:.06em;border-radius:8px;cursor:pointer;
+  border:1px solid rgba(127,209,255,.32);background:rgba(127,209,255,.07);color:#cfe6ff}
+.dktool button:hover{border-color:#7fd1ff;color:#7fd1ff}
+.dktool button.on{background:rgba(127,209,255,.24);color:#eaf7ff;border-color:#7fd1ff}
 .drip{position:absolute;border-radius:50%;border:2px solid rgba(94,234,212,.8);pointer-events:none;z-index:1;animation:drip .5s ease-out forwards}
 @keyframes drip{from{transform:scale(.6);opacity:.9}to{transform:scale(2.6);opacity:0}}
 .pacc{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin-top:6px;font-size:10px;color:var(--dim)}
@@ -222,7 +266,7 @@ body.drumtab #pkeys{display:none}
 .pacc select{background:rgba(255,255,255,.06);border:1px solid var(--line);color:var(--fg);border-radius:8px;padding:4px 6px;font-size:10.5px}
 .pacc input[type=range]{width:86px;accent-color:#5eead4}
 .pacc b{color:var(--a);font-variant-numeric:tabular-nums}
-@media(max-width:700px){.pacc{gap:5px;font-size:9px}.pacc input[type=range]{width:64px}.dkit{height:168px;padding:5px}body.drumtab .dkit{gap:3px}.dpad{max-width:62px;font-size:7.5px}.dpad.kick{max-width:130px}.dpad.small{max-width:52px;font-size:6.5px}.pdraw{gap:3px}body.drawon .pdraw{height:64px}.dbar input{height:40px}}
+@media(max-width:700px){.pacc{gap:5px;font-size:9px}.pacc input[type=range]{width:64px}.dkit{height:clamp(215px,30vh,270px);--kw:clamp(34px,9.4vw,48px)}.dp .nm{font-size:7px;bottom:-10px}.dp .dk{height:14px;min-width:14px;font-size:8.5px;line-height:12px}.dktool button{padding:4px 8px;font-size:9.5px}.pdraw{gap:3px}body.drawon .pdraw{height:64px}.dbar input{height:40px}}
 
 /* ---------- guitar ---------- */
 .guitar{display:none}
@@ -431,6 +475,7 @@ body.mixon .mixrow{display:flex}
       <button id="pnoRot" title="Kecepatan rotary speaker">Rotary: Slow</button>
       <button id="pnoFx" title="Efek delay">Delay</button>
       <button id="pnoHold" title="Tahan nada">Hold</button>
+      <button id="pnoKbd" title="Mainkan tuts dengan keyboard laptop/PC" class="on">⌨ PC</button>
       <button id="pnoGuide" title="Tandai nada dalam tangga nada" class="on">Bantu nada</button>
       <button id="pnoRec" title="Rekam permainan">● Rekam</button>
       <button id="pnoClose" title="Tutup">✕</button>
@@ -440,6 +485,13 @@ body.mixon .mixrow{display:flex}
     <div class="pdraw" id="pDraw"></div>
     <div class="pkeys" id="pkeys"></div>
     <div class="dkit" id="dkit"></div>
+    <div class="dktool" id="dkTool">
+      <button id="dkArrange" title="Aktifkan untuk menggeser posisi pad">Atur</button>
+      <button id="dkSave" title="Simpan tata letak drum">Simpan</button>
+      <button id="dkDefault" title="Kembalikan tata letak awal">Default</button>
+      <button id="dkReset" title="Hentikan bunyi dan bersihkan pad">Reset</button>
+      <button id="dkClose" title="Tutup panel">Tutup</button>
+    </div>
     <div class="guitar" id="gitar">
       <div class="gchords" id="gChords"></div>
       <div class="gfret" id="gfret"></div>
@@ -624,7 +676,7 @@ body.mixon .mixrow{display:flex}
       <a href="https://web.facebook.com/m.hartadi/" target="_blank" rel="noopener noreferrer">🔵 Facebook: m.hartadi</a>
       <a href="https://wa.me/6282231036047" target="_blank" rel="noopener noreferrer">🟢 WhatsApp: 0822-3103-6047</a>
     </div>
-    <p style="font-size:12px;color:var(--dim);margin:12px 0 0">Air Strings Pro v2.0: senar cahaya interaktif berbasis pelacakan tangan, dengan musik, asisten cerdas, Bumi 3D dan antarmuka holografik.</p>
+    <p style="font-size:12px;color:var(--dim);margin:12px 0 0">Air Strings Pro v2.2: senar cahaya interaktif berbasis pelacakan tangan, dengan musik, asisten cerdas, Bumi 3D dan antarmuka holografik.</p>
   </div>
 </div></div>
 
@@ -662,7 +714,7 @@ function toast(m){const t=$('toast');t.textContent=m;t.classList.add('on');clear
 function setStatus(t,c){const s=$('status');s.textContent=t;s.className=c||''}
 
 /* ---------- settings ---------- */
-const DEF={tension:60,damp:12,thick:3,glow:14,spark:5,max:16,pal:0,scale:'pent',root:0,timbre:'pluck',vol:80,rev:35,pad:true,arp:false,react:true,sens:120,camB:70,skel:true,trail:true,mvOn:true,mvInt:60,mvStyle:'neon',keyScale:100,panelPos:'full',mixOrgan:80,mixGuitar:85,mixDrum:80,mixAcc:70,orgOct:3,orgShift:0,orgPreset:'jazz',orgStyle:'pop',orgTempo:92,orgAccVol:70,orgRotary:1,orgDelay:false,pianoGuide:true,orgTab:'organ',idle:true,mirror:true,hint:true,pinch:0.42,cut:true};
+const DEF={pcKeys:true,tension:60,damp:12,thick:3,glow:14,spark:5,max:16,pal:0,scale:'pent',root:0,timbre:'pluck',vol:80,rev:35,pad:true,arp:false,react:true,sens:120,camB:70,skel:true,trail:true,mvOn:true,mvInt:60,mvStyle:'neon',keyScale:100,panelPos:'full',mixOrgan:80,mixGuitar:85,mixDrum:80,mixAcc:70,orgOct:3,orgShift:0,orgPreset:'jazz',orgStyle:'pop',orgTempo:92,orgAccVol:70,orgRotary:1,orgDelay:false,pianoGuide:true,orgTab:'organ',idle:true,mirror:true,hint:true,pinch:0.42,cut:true};
 let S=Object.assign({},DEF);
 try{Object.assign(S,JSON.parse(localStorage.getItem('as_settings')||'{}'))}catch(e){}
 function saveS(){try{localStorage.setItem('as_settings',JSON.stringify(S))}catch(e){}}
@@ -2015,40 +2067,80 @@ function drumHit(type,when,vel){
     case 'shaker': noise(.06,9000,'highpass',1,.20*v);break;
     case 'cow': tone(570,520,.16,.28*v,'square');break;
     case 'rim': noise(.03,1900,'bandpass',1.4,.38*v);tone(430,300,.05,.26*v,'triangle');break;
+    case 'crash2': noise(1.9,4200,'highpass',.55,.33*v);[1,1.9,3.1,4.3].forEach((m,i)=>tone(470*m,440*m,1.3,.05*v*(1-i*.2),'square'));break;
+    case 'splash': noise(.55,6400,'highpass',.65,.30*v);tone(780,700,.34,.055*v,'square');break;
+    case 'china': noise(1.2,3600,'bandpass',1.5,.30*v);noise(.9,7200,'highpass',.7,.16*v);break;
+    case 'bell': tone(1180,1160,.9,.085*v,'square');tone(1770,1740,.65,.045*v,'triangle');break;
+    case 'tom3': tone(298,196,.26,.5*v);tone(450,300,.1,.18*v,'triangle');break;
   }
   PNO.hits++;
 }
 
 /* ---------- drum kit visuals ---------- */
 const KIT=[
- {k:'crash',n:'CRASH',c:'metal'},
- {k:'tom1',n:'TOM 1',c:''},
- {k:'tom2',n:'TOM 2',c:''},
- {k:'ride',n:'RIDE',c:'metal'},
- {k:'openhat',n:'OPEN HAT',c:'metal'},
- {k:'hihat',n:'HAT',c:'metal'},
- {k:'snare',n:'SNARE',c:''},
- {k:'floor',n:'FLOOR',c:''},
- {k:'cow',n:'COWBELL',c:'small metal'},
- {k:'shaker',n:'SHAKER',c:'small'},
- {k:'clap',n:'CLAP',c:'small'},
- {k:'kick',n:'KICK',c:'kick'},
- {k:'rim',n:'RIM',c:'small'}
+ {k:'crash', n:'CRASH', key:'E', x:10, y:20, t:'cym',  s:1.15},
+ {k:'crash2',n:'CRASH', key:'R', x:23, y:10, t:'cym',  s:1.10},
+ {k:'splash',n:'SPLASH',key:'T', x:35, y:18, t:'cym',  s:.95},
+ {k:'china', n:'CHINA', key:'I', x:47, y:8,  t:'cym',  s:1.00},
+ {k:'ride',  n:'RIDE',  key:'U', x:67, y:17, t:'cym',  s:1.30},
+ {k:'bell',  n:'BELL',  key:'Y', x:81, y:7,  t:'cym',  s:.82},
+ {k:'tom1',  n:'TOM 1', key:'D', x:30, y:42, t:'drum', s:1.15},
+ {k:'tom2',  n:'TOM 2', key:'F', x:42, y:38, t:'drum', s:1.08},
+ {k:'tom3',  n:'TOM 3', key:'G', x:54, y:38, t:'drum', s:1.02},
+ {k:'floor', n:'FLOOR', key:'H', x:71, y:47, t:'drum', s:1.30},
+ {k:'hihat', n:'HIHAT', key:'X', x:10, y:58, t:'cym',  s:.95},
+ {k:'openhat',n:'OPEN', key:'Z', x:8,  y:78, t:'cym',  s:.90},
+ {k:'snare', n:'SNARE', key:'C', x:33, y:65, t:'drum', s:1.18},
+ {k:'rim',   n:'RIM',   key:'V', x:40, y:72, t:'small',s:.72},
+ {k:'clap',  n:'CLAP',  key:'M', x:68, y:68, t:'small',s:.86},
+ {k:'shaker',n:'SHAKER',key:'N', x:78, y:82, t:'small',s:.78},
+ {k:'cow',   n:'COWBELL',key:'J',x:90, y:70, t:'small',s:.80},
+ {k:'kick',  n:'KICK',  key:'B', x:52, y:84, t:'kick', s:1.35}
 ];
+function kitPos(d){
+  const p=S.kitPos&&S.kitPos[d.k];
+  return Array.isArray(p)&&p.length===2?p:[d.x,d.y];
+}
 function buildKit(){
   const box=$('dkit');if(!box)return;
   box.innerHTML='';
+  const stage=document.createElement('div');stage.className='dstage';stage.id='dstage';
+  box.appendChild(stage);
+  const info=document.createElement('div');
+  info.className='dkinfo';info.id='dkitInfo';
+  info.innerHTML='<b id="dkitStyle">'+(STYLES[PNO.style]?STYLES[PNO.style].n:'')+'</b><span id="dkitBpm">'+PNO.tempo+' BPM</span><span id="dkitLast">–</span>';
+  box.appendChild(info);
   KIT.forEach(d=>{
     const el=document.createElement('div');
-    el.className='dpad '+d.c;el.dataset.drum=d.k;
-    el.innerHTML='<span>'+d.n+'</span>';
-    box.appendChild(el);
+    el.className='dp '+(d.t||'drum');
+    const pos=kitPos(d);
+    el.style.left=pos[0]+'%';el.style.top=pos[1]+'%';el.style.setProperty('--s',d.s||1);
+    el.dataset.drum=d.k;
+    el.innerHTML='<i class="dk">'+d.key+'</i><span class="nm">'+d.n+'</span>';
+    stage.appendChild(el);
   });
-  const info=document.createElement('div');
-  info.className='dinfo';info.id='dkitInfo';
-  info.innerHTML='<b id="dkitStyle">'+(STYLES[PNO.style]?STYLES[PNO.style].n:'')+'</b><span id="dkitBpm">'+PNO.tempo+' BPM</span>';
-  box.appendChild(info);
+  box.classList.toggle('arrange',!!PNO.arrange);
   PNO.kit=box;
+}
+/* geser pad saat mode Atur */
+let kDrag=null;
+function kitDragStart(el,e){
+  kDrag={el,id:el.dataset.drum,pos:null};
+  el.classList.add('drag');
+  try{$('dkit').setPointerCapture(e.pointerId)}catch(err){}
+}
+function kitDragMove(e){
+  if(!kDrag)return;
+  const b=($('dstage')||$('dkit')).getBoundingClientRect();
+  const x=clamp((e.clientX-b.left)/b.width*100,4,96);
+  const y=clamp((e.clientY-b.top)/b.height*100,7,93);
+  kDrag.el.style.left=x+'%';kDrag.el.style.top=y+'%';kDrag.pos=[Math.round(x*10)/10,Math.round(y*10)/10];
+}
+function kitDragEnd(){
+  if(!kDrag)return;
+  kDrag.el.classList.remove('drag');
+  if(kDrag.pos){S.kitPos=S.kitPos||{};S.kitPos[kDrag.id]=kDrag.pos;saveS()}
+  kDrag=null;
 }
 function drumFlash(type){
   const el=PNO.kit&&PNO.kit.querySelector('[data-drum="'+type+'"]');if(!el)return;
@@ -2063,14 +2155,43 @@ function drumFlash(type){
 function playDrum(type,vel){
   audioInit();drumHit(type,0,vel||.85);drumFlash(type);
   PNO.lastDrum=type;
+  const l=$('dkitLast');if(l){const d=KIT.find(x=>x.k===type);l.textContent=d?(d.n+' · '+d.key):type}
 }
 $('dkit').addEventListener('pointerdown',e=>{
   const el=e.target.closest('[data-drum]');if(!el)return;
   e.preventDefault();
+  if(PNO.arrange){kitDragStart(el,e);return}
   const r=el.getBoundingClientRect();
   const relY=(e.clientY-r.top)/r.height;            // top = softer
   playDrum(el.dataset.drum,.55+relY*.5);
 });
+$('dkit').addEventListener('pointermove',kitDragMove);
+$('dkit').addEventListener('pointerup',kitDragEnd);
+$('dkit').addEventListener('pointercancel',kitDragEnd);
+
+/* ---------- toolbar drum ---------- */
+function dkArrange(on){
+  PNO.arrange=on===undefined?!PNO.arrange:!!on;
+  const b=$('dkit');if(b)b.classList.toggle('arrange',PNO.arrange);
+  const btn=$('dkArrange');if(btn)btn.classList.toggle('on',PNO.arrange);
+  toast(PNO.arrange?'Mode atur: geser pad untuk menata, lalu tekan Simpan':'Mode atur dimatikan');
+}
+if($('dkArrange'))$('dkArrange').onclick=()=>dkArrange();
+if($('dkSave'))$('dkSave').onclick=()=>{
+  if(!S.kitPos||!Object.keys(S.kitPos).length){toast('Belum ada perubahan. Aktifkan Atur lalu geser pad.')}
+  else{S.kitPos=S.kitPos||{};saveS();toast('Tata letak drum disimpan')}
+};
+if($('dkDefault'))$('dkDefault').onclick=()=>{
+  S.kitPos={};saveS();buildKit();
+  if(PNO.arrange)dkArrange(false);
+  toast('Tata letak drum dikembalikan ke awal');
+};
+if($('dkReset'))$('dkReset').onclick=()=>{
+  allNotesOff();try{accStop()}catch(e){}
+  document.querySelectorAll('#dkit .dp.hit').forEach(e=>e.classList.remove('hit'));
+  toast('Drum direset');
+};
+if($('dkClose'))$('dkClose').onclick=()=>pianoToggle(false);
 
 /* ---------- accompaniment (styles + percussion) ---------- */
 const STYLES={
@@ -2181,10 +2302,15 @@ function buildKeys(){
   const whites=notes.filter(m=>!isBlack(m));
   const pcs=scalePCs();
   box.innerHTML='';const map={};
+  const rev={};for(const c in KMAP){if(KMAP[c]<=end-start)rev[KMAP[c]]=KMAPLBL[c]||''}
+  const lab=(m)=>rev[m-start]||'';
   whites.forEach(m=>{
     const d=document.createElement('div');
     d.className='pw'+(PNO.guide&&pcs.has(((m%12)+12)%12)?' guide':'');
-    d.dataset.midi=m;d.textContent=noteName(m);box.appendChild(d);map[m]=d;
+    d.dataset.midi=m;
+    const k=lab(m);
+    d.innerHTML=(k?'<i class="pk">'+k+'</i>':'')+'<span class="nn">'+noteName(m)+'</span>';
+    box.appendChild(d);map[m]=d;
   });
   const ww=100/whites.length;let wi=0;
   notes.forEach(m=>{
@@ -2192,6 +2318,7 @@ function buildKeys(){
       const b=document.createElement('div');
       b.className='pb'+(PNO.guide&&pcs.has(((m%12)+12)%12)?' guide':'');
       b.dataset.midi=m;b.style.left=((wi*ww)-ww*.31)+'%';b.style.width=(ww*.62)+'%';
+      const kb2=lab(m);if(kb2)b.innerHTML='<i class="pk">'+kb2+'</i>';
       box.appendChild(b);map[m]=b;
     }else wi++;
   });
@@ -2224,8 +2351,8 @@ function setTab(t){
   $('dkGitar').classList.toggle('on',open&&t==='gitar');
   $('dkDrum').classList.toggle('on',open&&t==='drum');
   if(t==='gitar'){buildFret();$('pnoKeysHint').innerHTML='Gitar: klik fret untuk memetik · geser melintasi senar untuk strum · <code>1</code>-<code>8</code> akor';;setTimeout(()=>{buildFret();measurePiano()},80);return}
-  if(t==='drum'){buildKit();$('pnoKeysHint').innerHTML='Drum: sentuh drum atau <code>A S D F G H J K L</code> · <code>Spasi</code> iringan'}
-  else{$('pnoKeysHint').innerHTML='Tuts: sentuh atau <code>A S D F G H J K L</code> + <code>W E T Y U</code> · <code>← →</code> geser · <code>Z</code>/<code>X</code> oktaf · <code>Spasi</code> iringan'}
+  if(t==='drum'){buildKit();$('pnoKeysHint').innerHTML='Drum: sentuh pad atau <code>E R T Y U I</code> simbal · <code>D F G H</code> tom · <code>X Z C V M N J</code> perkusif · <code>B</code> kick · <code>Spasi</code> iringan'}
+  else{$('pnoKeysHint').innerHTML='Ketuk tuts atau tekan tombol PC yang tertulis di tutsnya: <code>A S D F G H J K L</code> putih · <code>W E T Y U</code> hitam · <code>← →</code> geser · <code>Z</code>/<code>X</code> oktaf · <code>Spasi</code> iringan'}
   if(typeof syncInstMode==='function')syncInstMode();
   setTimeout(measurePiano,80);
 }
@@ -2266,6 +2393,7 @@ function pianoToggle(on){
     $('pnoOct').textContent=PNO.oct;$('accBpm').textContent=PNO.tempo;
     $('accTempo').value=PNO.tempo;$('accVol').value=S.orgAccVol;
     $('pnoGuide').classList.toggle('on',PNO.guide);
+    if($('pnoKbd'))$('pnoKbd').classList.toggle('on',S.pcKeys!==false);
     rotaryApply();delayApply();setTab(PNO.tab);
     setStatus('Organ aktif. Mainkan tuts, drum, dan iringan otomatis.','ok');
     setTimeout(measurePiano,80);
@@ -2317,6 +2445,20 @@ $('pnoOctU').onclick=()=>pianoOctave(1);
 $('pnoHold').onclick=()=>{audioInit();holdSet(!PNO.sus)};
 $('pnoGuide').onclick=()=>{PNO.guide=!PNO.guide;S.pianoGuide=PNO.guide;saveS();$('pnoGuide').classList.toggle('on',PNO.guide);buildKeys()};
 $('pnoClose').onclick=()=>pianoToggle(false);
+function pcKeysSet(on){
+  S.pcKeys=on!==false;saveS();
+  const b=$('pnoKbd');if(b)b.classList.toggle('on',S.pcKeys);
+  if(!S.pcKeys){kbdHeld.forEach(c=>{const m=kbdNotes.get(c);if(m!=null)keyRelease(m)});kbdHeld.clear();kbdNotes.clear()}
+  toast(S.pcKeys?'Keyboard PC aktif untuk memainkan tuts':'Keyboard PC dimatikan');
+}
+if($('pnoKbd'))$('pnoKbd').onclick=()=>pcKeysSet(!(S.pcKeys!==false));
+addEventListener('blur',()=>{
+  kbdHeld.forEach(c=>{const m=kbdNotes.get(c);if(m!=null)keyRelease(m)});
+  kbdHeld.clear();kbdNotes.clear();
+});
+document.addEventListener('visibilitychange',()=>{
+  if(document.hidden){kbdHeld.forEach(c=>{const m=kbdNotes.get(c);if(m!=null)keyRelease(m)});kbdHeld.clear();kbdNotes.clear()}
+});
 function openTab(t){
   if(!document.body.classList.contains('pianomode'))pianoToggle(true);
   if(PNO.tab!==t)setTab(t);
@@ -2332,8 +2474,9 @@ $('dkGitar').onclick=()=>dockTab('gitar');
 $('dkDrum').onclick=()=>dockTab('drum');
 
 /* ---------- computer keyboard ---------- */
+const KMAPLBL={KeyA:'A',KeyW:'W',KeyS:'S',KeyE:'E',KeyD:'D',KeyF:'F',KeyT:'T',KeyG:'G',KeyY:'Y',KeyH:'H',KeyU:'U',KeyJ:'J',KeyK:'K',KeyO:'O',KeyL:'L',KeyP:'P',Semicolon:';',Quote:"'",BracketRight:']'};
 const KMAP={KeyA:0,KeyW:1,KeyS:2,KeyE:3,KeyD:4,KeyF:5,KeyT:6,KeyG:7,KeyY:8,KeyH:9,KeyU:10,KeyJ:11,KeyK:12,KeyO:13,KeyL:14,KeyP:15,Semicolon:16,Quote:17,BracketRight:18};
-const DRUMK={KeyA:'crash',KeyS:'snare',KeyD:'hihat',KeyF:'kick',KeyG:'tom1',KeyH:'tom2',KeyJ:'floor',KeyK:'ride',KeyL:'clap',KeyW:'openhat',KeyE:'cow',KeyR:'shaker',KeyT:'rim'};
+const DRUMK={KeyE:'crash',KeyR:'crash2',KeyT:'splash',KeyI:'china',KeyU:'ride',KeyY:'bell',KeyD:'tom1',KeyF:'tom2',KeyG:'tom3',KeyH:'floor',KeyX:'hihat',KeyZ:'openhat',KeyC:'snare',KeyV:'rim',KeyM:'clap',KeyN:'shaker',KeyJ:'cow',KeyB:'kick'};
 const kbdHeld=new Set();
 const kbdNotes=new Map();
 addEventListener('keydown',e=>{
@@ -2343,8 +2486,8 @@ addEventListener('keydown',e=>{
   if(e.code==='KeyP'){if(!open){pianoToggle(true)}else if(!kbdHeld.size){pianoToggle(false)}return}
   if(!open)return;
   if(e.code==='Escape'){if(!document.querySelector('.ov.open'))pianoToggle(false);return}
-  if(e.code==='KeyZ'){pianoOctave(-1);return}
-  if(e.code==='KeyX'){pianoOctave(1);return}
+  if(e.code==='KeyZ'&&PNO.tab!=='drum'){pianoOctave(-1);return}
+  if(e.code==='KeyX'&&PNO.tab!=='drum'){pianoOctave(1);return}
   if(e.code==='ArrowLeft'){e.preventDefault();shiftKeys(-1);return}
   if(e.code==='ArrowRight'){e.preventDefault();shiftKeys(1);return}
   if(e.code==='Space'){e.preventDefault();if(!e.repeat){audioInit();PNO.acc?accStop():accStart()}return}
@@ -2360,6 +2503,7 @@ addEventListener('keydown',e=>{
     return;
   }
   const off=KMAP[e.code];if(off==null||e.repeat)return;
+  if(S.pcKeys===false){return}
   e.preventDefault();audioInit();
   const midi=12*(PNO.oct+1)+PNO.shift+off;
   kbdHeld.add(e.code);kbdNotes.set(e.code,midi);keyPress(midi,.7);
@@ -2453,6 +2597,7 @@ function hlpPianoCards(){
     ['hPnoChord','Akor iringan','','Akor yang sedang dipakai iringan otomatis, diambil dari tangga nada aktif.'],
     ['hPnoBeat','Tempo dan gaya','','Gaya iringan dan tempo dalam BPM. Satu bar dibagi 16 ketukan untuk pola drum.'],
     ['hPnoHits','Pukulan drum','','Jumlah pukulan drum sejak halaman dibuka, termasuk pola iringan otomatis.'],
+    ['hPnoKbd','Tombol PC','','Jumlah tombol keyboard laptop atau PC yang sedang dipetakan ke tuts organ. Huruf tombolnya tertulis langsung di setiap tuts layar, dan menekannya menyalakan tuts yang sama seperti disentuh. Tekan tombol PC di panel untuk menyalakan atau mematikan pemetaan.'],
     ['hPnoRec','Rekaman','','Durasi rekaman berjalan. Hasilnya diunduh sebagai berkas audio berisi organ, gitar, drum, dan lagu.'],
     ['hGtrChord','Akor gitar','','Akor gitar yang terakhir dimainkan. Angka di bawah nama akor menunjukkan posisi jari pada enam senar, x berarti senar tidak dipetik.'],
     ['hGtrNote','Nada gitar','','Nada terakhir dari senar gitar yang dipetik, dihitung dari setelan standar e B G D A E.'],
@@ -2468,7 +2613,7 @@ function hlpPianoCards(){
     ['hMvChord','Akor terdeteksi','','Akor yang sedang berbunyi, dibaca dari nada bass terkuat lalu dicocokkan dengan akor pada tangga nada aktif.'],
     ['hMvStyle','Gaya animasi musik','','Gaya visual reaktif: Neon futuristik, Aurora lembut, atau Grid hologram.'],
     ['hMvState','Animasi musik','','Status animasi nada dan akor. Aktif berarti nada terbang, cincin ketukan, spektrum radial, dan gelombang suara ikut bergerak mengikuti irama.']
-  ].map(r=>hCard(r[0],r[1],r[2],r[3],['hPnoVoices','hPnoRot','hPnoRec','hGtrFret','hMixOrg','hMixGtr','hMixDrm','hMixAcc','hRev','hBus','hMvBpm','hMvState'].includes(r[0]))).join('');
+  ].map(r=>hCard(r[0],r[1],r[2],r[3],['hPnoVoices','hPnoRot','hPnoKbd','hPnoRec','hGtrFret','hMixOrg','hMixGtr','hMixDrm','hMixAcc','hRev','hBus','hMvBpm','hMvState'].includes(r[0]))).join('');
   host.appendChild(sec);host.appendChild(grid);
 }
 function hlpPianoTick(){
@@ -2483,6 +2628,7 @@ function hlpPianoTick(){
   setT('hPnoChord',PNO.acc?ch[(PNO.orgChordIdx||0)%ch.length].name:ch[0].name);
   setT('hPnoBeat',(STYLES[PNO.style]?STYLES[PNO.style].n:'-')+' · '+PNO.tempo+' BPM');
   setT('hPnoHits',String(PNO.hits));
+  setT('hPnoKbd',(S.pcKeys!==false?Object.keys(KMAP).length:0)+' tombol');setB('hPnoKbd',S.pcKeys!==false?100:0);
   setT('hGtrChord',GCH[PNO.chordIdx]?GCH[PNO.chordIdx].n:'–');
   setT('hGtrNote',PNO.gtrLast!=null?noteName(PNO.gtrLast):'–');
   setT('hGtrFret',String(PNO.gtrCount));setB('hGtrFret',Math.min(100,PNO.gtrCount*4));
@@ -2796,7 +2942,7 @@ $('mixBtn').onclick=()=>{
 /* ---------- reset setelan musik & ukuran tuts ---------- */
 const MDEF={keyScale:100,panelPos:'full',mixOrgan:80,mixGuitar:85,mixDrum:80,mixAcc:70,rev:35,
   orgOct:3,orgShift:0,orgPreset:'jazz',orgStyle:'pop',orgTempo:92,orgAccVol:70,orgRotary:1,orgDelay:false,
-  pianoGuide:true,orgTab:'organ'};
+  pianoGuide:true,pcKeys:true,orgTab:'organ'};
 function musicReset(silent){
   Object.assign(S,MDEF);saveS();
   PNO.oct=3;PNO.shift=0;PNO.preset='jazz';PNO.style='pop';PNO.tempo=92;PNO.rotary=1;PNO.delay=false;
@@ -2815,6 +2961,7 @@ function musicReset(silent){
     fillStyles();fillPresets();buildDrawbars();buildMixer();applyLayout();
     rotaryApply();delayApply();mixApply();applyAudioS();
     if(document.body.classList.contains('pianomode')){setTab('organ');buildKeys();buildKit();buildFret()}
+    if($('pnoKbd'))$('pnoKbd').classList.toggle('on',S.pcKeys!==false);
   }catch(e){}
   if(!silent)toast('Ukuran tuts, letak panel, dan setelan musik kembali ke default');
 }
@@ -3521,10 +3668,24 @@ try{
     grid.innerHTML=[
       ['hInstMode','Mode alat','','Mode melodi memainkan satu nada per tuts atau per senar. Mode akor memainkan akor penuh dari satu tuts, dan menampilkan titik tekan yang sesuai.'],
       ['hGtrDots','Titik tekan gitar','','Jumlah titik jari pada akor gitar yang sedang dipilih. Tanda × berarti senar tidak dipetik.'],
-      ['hOrgChordKeys','Tuts akor menyala','','Berapa tuts organ yang menyala saat sebuah akor dibunyikan, termasuk dari pad akor dan iringan otomatis.']
-    ].map(r=>hCard(r[0],r[1],r[2],r[3],['hInstMode','hOrgChordKeys'].includes(r[0]))).join('');
+      ['hOrgChordKeys','Tuts akor menyala','','Berapa tuts organ yang menyala saat sebuah akor dibunyikan, termasuk dari pad akor dan iringan otomatis.'],
+      ['hDkArrange','Mode atur drum','','Aktif berarti pad drum bisa digeser ke posisi lain. Tekan Simpan agar tata letak bertahan, atau Default untuk kembali ke susunan awal.'],
+      ['hDkPads','Pad drum','','Jumlah pad drum di panggung. Simbal di baris atas, tom di tengah, snare dan perkusif di bawah, kick besar di depan.']
+    ].map(r=>hCard(r[0],r[1],r[2],r[3],['hInstMode','hOrgChordKeys','hDkArrange'].includes(r[0]))).join('');
     host.appendChild(grid);
   }
+if(typeof KB!=='undefined')KB.unshift({
+    k:['keyboard','tombol pc','keyboard laptop','piano keyboard','petakan tombol','main dengan keyboard'],
+    t:'Keyboard PC',
+    r:'Setiap tuts organ menampilkan huruf tombol PC-nya. Tombol putih <code>A S D F G H J K L</code>, tombol hitam <code>W E T Y U</code>, lanjutan <code>O P ; \' ]</code>. Menekan tombol PC menyalakan tuts layar persis seperti disentuh, dan beberapa tombol bisa ditekan bersamaan untuk akor.',
+    s:'<code>Z</code> dan <code>X</code> menggeser oktaf, <code>&larr;</code> dan <code>&rarr;</code> menggeser tuts, <code>Spasi</code> menjalankan iringan. Tombol PC di panel mematikan pemetaan bila Anda ingin mengetik di kotak obrolan.'
+  });
+  if(typeof KB!=='undefined')KB.unshift({
+    k:['drum','kit','pad drum','simbal','cymbal','tom','snare','kick','hihat','tata letak drum'],
+    t:'Kit drum',
+    r:'Panggung drum disusun seperti kit sungguhan: simbal di baris atas (<code>E R T Y U I</code>), tom di tengah (<code>D F G H</code>), snare dan perkusif di bawah (<code>X Z C V M N J</code>), dan kick besar di depan (<code>B</code>). Setiap pad punya label huruf tombolnya.',
+    s:'Tekan <b>Atur</b> untuk menggeser pad, <b>Simpan</b> untuk menyimpan susunan, <b>Default</b> untuk kembali ke susunan awal, <b>Reset</b> untuk menghentikan bunyi, dan <b>Tutup</b> untuk menutup panel.'
+  });
   if(typeof KB!=='undefined')KB.unshift({
     k:['mode melodi','mode akor','akor otomatis','chord mode','melody','titik tekan','fingering'],
     t:'Mode melodi dan akor',
