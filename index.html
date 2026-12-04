@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Air Strings Pro v2.4 — Senar Cahaya di Udara</title>
+<title>Air Strings Pro v2.7 — Senar Cahaya di Udara</title>
 <meta name="description" content="Air Strings Pro: gambar senar cahaya di udara dengan gerakan tangan lewat kamera. Nada dinamis, impor lagu, chatbot pintar, Bumi 3D, kata bijak dan doa.">
 <style>
 :root{--bg:#04070f;--panel:rgba(10,16,32,.62);--line:rgba(120,170,255,.22);--fg:#eaf2ff;--dim:#8fa3c7;--a:#5eead4;--b:#a78bfa;--c:#f472b6;--ok:#4ade80;--bad:#fb7185}
@@ -299,13 +299,13 @@ body.mixon .mixrow{display:flex}
 .mx input{width:64px;accent-color:#5eead4}
 .mx b{color:var(--a);font-variant-numeric:tabular-nums;min-width:18px;text-align:right}
 @media(max-width:700px){.mx input{width:46px}.mx{font-size:8px}body.mixon .mixrow{flex-wrap:nowrap;overflow-x:auto;padding:5px 6px}.mixrow .mx{flex:0 0 auto}}
-#dashWalker{position:fixed;right:10px;bottom:calc(var(--pianoH,0px) + 88px);z-index:12;pointer-events:none;
+#dashWalker{position:fixed;cursor:grab;right:10px;bottom:calc(var(--pianoH,0px) + 88px);z-index:12;pointer-events:auto;touch-action:none;
   width:var(--wk,176px);height:calc(var(--wk,176px)*1.5);opacity:.9;transition:opacity .35s,transform .35s;
   mix-blend-mode:screen;-webkit-mask-image:radial-gradient(ellipse 60% 64% at 50% 52%,#000 56%,transparent 100%);
   mask-image:radial-gradient(ellipse 60% 64% at 50% 52%,#000 56%,transparent 100%)}
-#dashWalker.off{opacity:0;transform:translateY(12px) scale(.94)}
-#dashWalker video{width:100%;height:100%;object-fit:contain;display:block}
-@media(max-width:760px){#dashWalker{right:6px;bottom:calc(var(--pianoH,0px) + 96px);opacity:.75}}
+#dashWalker.off{opacity:0;transform:translateY(12px) scale(.94);pointer-events:none}
+#dashWalker video{width:100%;height:100%;object-fit:contain;display:block;pointer-events:none}
+@media(max-width:760px){#dashWalker{cursor:grab;right:6px;bottom:calc(var(--pianoH,0px) + 96px);opacity:.75}}
 /* mode melodi / akor */
 .modeseg{display:inline-flex;border:1px solid var(--line);border-radius:9px;overflow:hidden;margin-left:2px;flex:0 0 auto}
 .modeseg.hide{display:none}
@@ -434,7 +434,7 @@ body.mixon .mixrow{display:flex}
     <div id="clock"><b id="clkT">--:--</b><span id="clkD"></span></div>
   </div>
 
-  <div id="dashWalker" aria-hidden="true"><video id="dashWalkVid" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
+  <div id="dashWalker" aria-hidden="true" title="Geser untuk memindahkan, klik dua kali untuk kembali ke pojok"><video id="dashWalkVid" muted loop playsinline preload="auto" disablepictureinpicture></video></div>
   <div id="hint">
     <b>Jari Anda terbaca sebagai alat</b>
     <ol>
@@ -686,7 +686,7 @@ body.mixon .mixrow{display:flex}
       <a href="https://web.facebook.com/m.hartadi/" target="_blank" rel="noopener noreferrer">🔵 Facebook: m.hartadi</a>
       <a href="https://wa.me/6282231036047" target="_blank" rel="noopener noreferrer">🟢 WhatsApp: 0822-3103-6047</a>
     </div>
-    <p style="font-size:12px;color:var(--dim);margin:12px 0 0">Air Strings Pro v2.4: senar cahaya interaktif berbasis pelacakan tangan, dengan musik, asisten cerdas, Bumi 3D dan antarmuka holografik.</p>
+    <p style="font-size:12px;color:var(--dim);margin:12px 0 0">Air Strings Pro v2.7: senar cahaya interaktif berbasis pelacakan tangan, dengan musik, asisten cerdas, Bumi 3D dan antarmuka holografik.</p>
   </div>
 </div></div>
 
@@ -2612,7 +2612,7 @@ function hlpPianoCards(){
     ['hPnoBeat','Tempo dan gaya','','Gaya iringan dan tempo dalam BPM. Satu bar dibagi 16 ketukan untuk pola drum.'],
     ['hPnoHits','Pukulan drum','','Jumlah pukulan drum sejak halaman dibuka, termasuk pola iringan otomatis.'],
     ['hCat','Kucing 3D','','Kucing hologram di tengah dasbor yang joget mengikuti irama: melompat pada ketukan, mengayun ekor, mengangkat kaki bergantian, mulut terbuka saat musik kencang. Mata berkedip dan pupil mengikuti kursor. Tombol Kucing menyalakan atau mematikannya.'],
-    ['hWalk','Walker programmer','','Animasi orang berjalan di pojok kanan bawah, memakai video yang sama dengan panel Programmer. Tombol Walker menyalakan atau menyembunyikannya, dan pilihan diingat.'],
+    ['hWalk','Walker programmer','','Animasi orang berjalan dari video Programmer di pojok kanan bawah. Bisa digeser ke posisi lain dengan mouse, klik dua kali mengembalikannya ke pojok, dan tombol Walker menyalakan atau mematikannya.'],,
     ['hPnoKbd','Tombol PC','','Jumlah tombol keyboard laptop atau PC yang sedang dipetakan ke tuts organ. Huruf tombolnya tertulis langsung di setiap tuts layar, dan menekannya menyalakan tuts yang sama seperti disentuh. Tekan tombol PC di panel untuk menyalakan atau mematikan pemetaan.'],
     ['hPnoRec','Rekaman','','Durasi rekaman berjalan. Hasilnya diunduh sebagai berkas audio berisi organ, gitar, drum, dan lagu.'],
     ['hGtrChord','Akor gitar','','Akor gitar yang terakhir dimainkan. Angka di bawah nama akor menunjukkan posisi jari pada enam senar, x berarti senar tidak dipetik.'],
@@ -3722,8 +3722,17 @@ const CAT={phase:0,blink:0,nextBlink:0,notes:[],mx:-9e9,my:-9e9,near:0,mouth:0,e
 function catAnchor(){
   const w=innerWidth,h=innerHeight;
   const size=Math.min(330,Math.max(190,Math.min(w*0.30,h*0.42)));
-  return {x:w/2,y:h*0.44,size};
+  const px=S.catPos?clamp(S.catPos.x,0.06,0.94):0.5;
+  const py=S.catPos?clamp(S.catPos.y,0.08,0.92):0.44;
+  return {x:w*px,y:h*py,size};
 }
+
+/* petunjuk geser sekali saja */
+setTimeout(()=>{
+  if(S.posHint)return;
+  if(S.catOn||S.walkOn){S.posHint=true;saveS();
+    toast('Kucing dan walker bisa digeser dengan mouse. Klik dua kali untuk kembali ke posisi awal.');}
+},3200);
 
 /* ---------- on/off ---------- */
 function catToggle(on){
@@ -3752,7 +3761,7 @@ function catDraw(dt,now){
   if(typeof g==='undefined'||!g)return;
   if(!S.catOn)return;
   const a=catAnchor();CAT.anchor=a;
-  const size=a.size,r=size*0.27,cx=a.x,cy=a.y;
+  const size=a.size,r=size*0.27,cx=a.x,cy=a.y;CAT.anchor=a;
 
   /* irama */
   const bpm=(typeof MV!=='undefined'&&MV.bpm>52)?MV.bpm:96;
@@ -3878,20 +3887,47 @@ function catDraw(dt,now){
   /* mata */
   const lx=clamp(dxm/(size*0.9),-1,1),ly=clamp(dym/(size*0.9),-1,1);
   [-1,1].forEach(sd=>{
-    const ex=sd*r*0.33,ey=hy-r*0.04,ew=r*0.21,eh=r*0.25*openY;
+    const ex=sd*r*0.33,ey=hy-r*0.04,ew=r*0.245,eh=r*0.29*openY;
     g.beginPath();g.ellipse(ex,ey,ew,Math.max(1,eh),0,0,6.283);
-    const eg2=g.createRadialGradient(ex,ey-eh*0.3,1,ex,ey,ew*1.2);
-    eg2.addColorStop(0,'#eafffb');eg2.addColorStop(1,'#8ef0e0');
+    /* pelangi biru: warna bergeser seiring waktu dan arah kursor */
+    const ang=Math.atan2(ly||0,lx||0),gdx=Math.cos(ang)*ew,gdy=Math.sin(ang)*eh;
+    const hb=200+48*Math.sin(now*0.0009+sd*1.1)+lx*26+ly*8;
+    const H=h=>'hsl('+(((h%360)+360)%360)+',100%,';
+    const eg2=g.createLinearGradient(ex-gdx,ey-gdy,ex+gdx,ey+gdy);
+    eg2.addColorStop(0,H(hb)+'84%)');
+    eg2.addColorStop(.34,H(hb+28)+'72%)');
+    eg2.addColorStop(.68,H(hb+62)+'66%)');
+    eg2.addColorStop(1,H(hb+96)+'58%)');
+    g.save();
+    g.shadowColor=H(hb+30)+'70%)';g.shadowBlur=r*0.16;
     g.fillStyle=eg2;g.fill();
-    g.strokeStyle='rgba(94,234,212,.85)';g.lineWidth=1.4;g.stroke();
+    g.restore();
+    g.strokeStyle=H(hb+20)+'92%)';g.lineWidth=1.5;g.stroke();
     if(openY>0.4){
       const ix=ex+lx*ew*0.45,iy=ey+ly*eh*0.42,ir=Math.min(ew,eh)*0.62;
       g.beginPath();g.arc(ix,iy,ir,0,6.283);
-      const ig=g.createRadialGradient(ix,iy-1,1,ix,iy,ir);
-      ig.addColorStop(0,'#5eead4');ig.addColorStop(1,'#0e7490');
+      const ig=g.createRadialGradient(ix-gdx*0.3,iy-gdy*0.3,ir*0.15,ix,iy,ir*1.05);
+      ig.addColorStop(0,H(hb+52)+'96%)');
+      ig.addColorStop(.55,H(hb+8)+'88%)');
+      ig.addColorStop(1,H(hb-24)+'62%)');
       g.fillStyle=ig;g.fill();
-      g.beginPath();g.ellipse(ix,iy,ir*0.5,ir*0.86,0,0,6.283);g.fillStyle='#06121f';g.fill();
-      g.globalAlpha=.9;g.beginPath();g.arc(ix-ew*0.18,iy-eh*0.22,ir*0.26,0,6.283);g.fillStyle='#fff';g.fill();g.globalAlpha=1;
+      /* cincin pelangi berputar mengikuti kursor */
+      const seg=8,base=ang+now*0.0012;
+      for(let i=0;i<seg;i++){
+        const a0=base+i*(6.283/seg),a1=a0+(6.283/seg)*0.84;
+        g.beginPath();g.arc(ix,iy,ir*0.90,a0,a1);
+        g.strokeStyle=H(hb+i*(330/seg))+'cc%)';g.lineWidth=ir*0.22;g.stroke();
+      }
+      const pg=g.createRadialGradient(ix-1,iy-2,1,ix,iy,ir*0.72);
+      pg.addColorStop(0,'#8fdcff');pg.addColorStop(.45,'#2b7fff');pg.addColorStop(1,'#0a2a6b');
+      g.beginPath();g.ellipse(ix,iy,ir*0.40,ir*0.70,0,0,6.283);g.fillStyle=pg;g.fill();
+      g.strokeStyle='rgba(160,220,255,.55)';g.lineWidth=1;g.stroke();
+      /* kilau yang ikut bergerak dengan kursor */
+      const sx=ix-gdx*0.34-ew*0.10,sy=iy-gdy*0.34-eh*0.14;
+      const hg=g.createRadialGradient(sx,sy,0,sx,sy,ir*0.62);
+      hg.addColorStop(0,'rgba(170,232,255,.92)');hg.addColorStop(.5,'rgba(74,168,255,.45)');hg.addColorStop(1,'rgba(74,168,255,0)');
+      g.fillStyle=hg;g.beginPath();g.arc(sx,sy,ir*0.62,0,6.283);g.fill();
+      g.globalAlpha=.5;g.beginPath();g.arc(ix+gdx*0.2+ew*0.12,iy+gdy*0.2+eh*0.16,ir*0.16,0,6.283);g.fillStyle='#8fd0ff';g.fill();g.globalAlpha=1;
     }
     if(CAT.blink>0&&openY<0.9){g.beginPath();g.moveTo(ex-ew,ey);g.lineTo(ex+ew,ey);g.strokeStyle='rgba(126,240,220,.9)';g.lineWidth=1.6;g.stroke()}
   });
@@ -4018,7 +4054,7 @@ setTimeout(()=>{try{walkApply()}catch(e){}},900);
 if(typeof KB!=='undefined')KB.unshift({
   k:['kucing','cat','animasi kucing','kucing joget','maskot'],
   t:'Kucing 3D',
-  r:'Kucing hologram di tengah dasbor. Ia berkedip, pupil matanya mengikuti kursor, dan badannya joget mengikuti irama lagu: melompat pada ketukan, bergoyang, mengayun ekor, dan mengangkat kaki bergantian. Equalizer warna-warni ada di kiri kanannya, nada-nada ♪ ♫ melayang dan bisa didorong mouse.',
+  r:'Kucing hologram di tengah dasbor. Ia berkedip, matanya berwarna pelangi biru yang bergerak mengikuti kursor, dan badannya joget mengikuti irama lagu: melompat pada ketukan, bergoyang, mengayun ekor, dan mengangkat kaki bergantian. Equalizer warna-warni ada di kiri kanannya, nada-nada ♪ ♫ melayang dan bisa didorong mouse.',
   s:'Tombol <b>Kucing</b> di menu bawah menyalakan atau mematikannya, dan pilihannya diingat.'
 });
 if(typeof KB!=='undefined')KB.unshift({
@@ -4027,6 +4063,98 @@ if(typeof KB!=='undefined')KB.unshift({
   r:'Animasi orang berjalan di pojok kanan bawah dasbor, memakai video yang sama dengan panel Programmer. Bisa diganti lewat Programmer dengan tombol Ganti, dan hasilnya langsung dipakai di dasbor.',
   s:'Tombol <b>Walker</b> di menu bawah menyalakan atau menyembunyikannya.'
 });
+
+/* ================= GESER KUCING & WALKER ================= */
+function catHit(x,y){
+  if(!S.catOn)return false;
+  const a=CAT.anchor||catAnchor(),r=a.size*0.27;
+  const dx=x-a.x, dy=y-a.y;
+  const inHead=(dx*dx)/(1.15*r*1.15*r)+(dy*dy)/(1.10*r*1.10*r)<=1;
+  const inBody=(Math.abs(dx)<=r*0.92)&&(dy>0)&&(dy<=r*2.05);
+  const inEq=(Math.abs(dx)<=r*2.4)&&(Math.abs(dy)<=r*1.5);
+  return inHead||inBody||inEq;
+}
+let catDrag=null;
+addEventListener('pointerdown',e=>{
+  if(e.button&&e.button!==0)return;
+  if(!catHit(e.clientX,e.clientY))return;
+  e.stopPropagation();e.preventDefault();
+  catDrag={id:e.pointerId,ox:e.clientX-CAT.anchor.x,oy:e.clientY-CAT.anchor.y,moved:false};
+  document.body.style.cursor='grabbing';
+},true);
+addEventListener('pointermove',e=>{
+  if(catDrag&&e.pointerId===catDrag.id){
+    e.stopPropagation();e.preventDefault();
+    const nx=e.clientX-catDrag.ox, ny=e.clientY-catDrag.oy;
+    if(Math.abs(nx-CAT.anchor.x)>1||Math.abs(ny-CAT.anchor.y)>1)catDrag.moved=true;
+    S.catPos={x:clamp(nx/innerWidth,0.06,0.94),y:clamp(ny/innerHeight,0.08,0.92)};
+    CAT.anchor=catAnchor();
+    return;
+  }
+  if(!catDrag&&S.catOn){
+    const over=catHit(e.clientX,e.clientY);
+    if(over&&document.body.style.cursor!=='grab')document.body.style.cursor='grab';
+    else if(!over&&document.body.style.cursor==='grab')document.body.style.cursor='';
+  }
+},true);
+addEventListener('pointerup',e=>{
+  if(!catDrag||e.pointerId!==catDrag.id)return;
+  e.stopPropagation();
+  if(catDrag.moved){saveS();toast('Posisi kucing disimpan. Klik dua kali untuk kembali ke tengah.')}
+  catDrag=null;document.body.style.cursor='';
+},true);
+addEventListener('pointercancel',()=>{catDrag=null;document.body.style.cursor=''},true);
+addEventListener('dblclick',e=>{
+  if(!S.catOn||!catHit(e.clientX,e.clientY))return;
+  S.catPos=null;saveS();CAT.anchor=catAnchor();toast('Kucing kembali ke tengah layar');
+},true);
+
+/* ---------- walker bisa digeser ---------- */
+function walkApplyPos(){
+  const el=$('dashWalker');if(!el)return;
+  if(S.walkPos){
+    el.style.left=(S.walkPos.x*100)+'%';
+    el.style.top=(S.walkPos.y*100)+'%';
+    el.style.right='auto';el.style.bottom='auto';
+    el.style.transform='translate(-50%,-50%)';
+  }else{
+    el.style.left='';el.style.top='';el.style.right='';el.style.bottom='';
+    el.style.transform='';
+  }
+}
+let walkDrag=null;
+function walkBind(){
+  const el=$('dashWalker');if(!el||el.dataset.drag==='1')return;
+  el.dataset.drag='1';
+  el.addEventListener('pointerdown',e=>{
+    if(e.button&&e.button!==0)return;
+    e.preventDefault();e.stopPropagation();
+    const r=el.getBoundingClientRect();
+    walkDrag={id:e.pointerId,ox:e.clientX-(r.left+r.width/2),oy:e.clientY-(r.top+r.height/2)};
+    el.style.cursor='grabbing';
+    try{el.setPointerCapture(e.pointerId)}catch(err){}
+  });
+  el.addEventListener('pointermove',e=>{
+    if(!walkDrag||e.pointerId!==walkDrag.id)return;
+    e.preventDefault();e.stopPropagation();
+    const x=e.clientX-walkDrag.ox, y=e.clientY-walkDrag.oy;
+    S.walkPos={x:clamp(x/innerWidth,0.05,0.95),y:clamp(y/innerHeight,0.06,0.94)};
+    walkApplyPos();
+  });
+  const end=e=>{
+    if(!walkDrag||(e&&e.pointerId!==walkDrag.id))return;
+    walkDrag=null;el.style.cursor='grab';saveS();
+  };
+  el.addEventListener('pointerup',end);
+  el.addEventListener('pointercancel',end);
+  el.addEventListener('dblclick',e=>{
+    e.stopPropagation();
+    S.walkPos=null;saveS();walkApplyPos();toast('Walker kembali ke pojok kanan bawah');
+  });
+  walkApplyPos();
+}
+if(document.readyState==='loading')addEventListener('DOMContentLoaded',walkBind);else walkBind();
+addEventListener('resize',()=>{if(S.walkPos)walkApplyPos()});
 
 
 </script>
